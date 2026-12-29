@@ -4,17 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <meta name="description" content="Sujay Rao — Data Scientist specialising in Bayesian modelling, quantitative research, machine learning and statistical computing.">
+
     <title>Sujay Rao | Data Scientist</title>
 
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
-        html { color-scheme: dark; }
+        html {
+            color-scheme: dark;
+            scroll-behavior: smooth;
+        }
 
         body {
             margin: 0;
-            background: #121212;
+            background: #111214;
             color: #d5d5d5;
             font-family: -apple-system, BlinkMacSystemFont,
                 "Segoe UI", Helvetica, Arial, sans-serif;
@@ -34,163 +41,249 @@
         }
 
         header {
-            border-top: 5px solid #606060;
-            border-bottom: 1px solid #303030;
+            border-top: 3px solid #7896b8;
+            border-bottom: 1px solid #292c30;
+            background: #111214;
         }
 
         nav {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            min-height: 64px;
+            min-height: 68px;
         }
 
         .site-title {
-            color: #e5e5e5;
-            font-size: 25px;
-            font-weight: 300;
-            letter-spacing: -0.7px;
+            color: #eeeeee;
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: -0.8px;
         }
 
         a {
-            color: #8ab4e8;
+            color: #91b8e3;
             text-decoration: none;
         }
 
-        a:hover { text-decoration: underline; }
+        a:hover {
+            text-decoration: none;
+        }
 
         a:focus-visible {
-            outline: 2px solid #8ab4e8;
+            outline: 2px solid #91b8e3;
             outline-offset: 4px;
         }
 
-        .nav-link { font-size: 15px; }
+        .nav-link {
+            font-size: 14px;
+            color: #b8c9dc;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+        }
 
         main {
             flex: 1;
-            padding: 48px 0 55px;
+            padding: 55px 0 60px;
         }
 
         .hero {
             display: block;
-            margin-bottom: 48px;
+            margin-bottom: 52px;
         }
 
         .eyebrow {
-            color: #a0a0a0;
-            font-size: 12px;
+            color: #91a8c1;
+            font-size: 11px;
             text-transform: uppercase;
-            letter-spacing: 1.8px;
-            margin-bottom: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 13px;
         }
 
         h1 {
-            color: #eeeeee;
-            font-size: clamp(30px, 5vw, 42px);
+            color: #f0f0f0;
+            font-size: clamp(34px, 5vw, 46px);
             line-height: 1.2;
             font-weight: 400;
-            letter-spacing: -1.2px;
-            margin: 0 0 12px;
+            letter-spacing: -1.5px;
+            margin: 0 0 14px;
         }
 
         .headline {
-            color: #b7cce3;
+            color: #a9c3df;
             font-size: 17px;
-            line-height: 1.5;
-            margin: 0 0 20px;
+            line-height: 1.6;
+            margin: 0 0 22px;
         }
 
-        .hero p { margin: 0 0 16px; }
+        .hero p {
+            margin: 0 0 16px;
+        }
+
+        p {
+            margin: 0 0 16px;
+        }
+
+        /* SOCIAL AND CV BUTTONS */
 
         .actions {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
-            margin-top: 22px;
+            margin-top: 27px;
         }
 
         .action-link {
-            display: inline-block;
-            border: 1px solid #555555;
-            border-radius: 4px;
-            padding: 8px 14px;
-            color: #e0e0e0;
-            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 10px 17px;
+            border: 1px solid #383e47;
+            border-radius: 30px;
+            background: #191c21;
+            color: #dce4ed;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.15px;
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease,
+                color 0.2s ease;
         }
 
+        .action-link:hover {
+            background: #252b33;
+            border-color: #7896b8;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .action-link.primary {
+            background: #dce7f3;
+            color: #151a20;
+            border-color: #dce7f3;
+        }
+
+        .action-link.primary:hover {
+            background: #ffffff;
+            border-color: #ffffff;
+        }
+
+        .action-link svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        /* SECTIONS */
+
         .section {
-            border-top: 1px solid #303030;
-            padding: 32px 0;
+            border-top: 1px solid #2c2f34;
+            padding: 35px 0;
         }
 
         h2 {
-            color: #e5e5e5;
+            color: #e8e8e8;
             font-size: 23px;
             font-weight: 400;
-            letter-spacing: -0.4px;
-            margin: 0 0 16px;
+            letter-spacing: -0.5px;
+            margin: 0 0 19px;
         }
 
         h3 {
             color: #dedede;
             font-size: 18px;
             font-weight: 400;
-            margin: 0 0 8px;
+            margin: 0 0 9px;
         }
 
-        p { margin: 0 0 16px; }
+        /* FLAGSHIP PROJECT */
 
         .feature {
-            background: #191919;
-            border: 1px solid #383838;
-            border-left: 3px solid #8ab4e8;
-            padding: 22px 24px;
-            border-radius: 3px;
+            background: linear-gradient(135deg, #1b2027, #17191d);
+            border: 1px solid #343c47;
+            border-left: 3px solid #91b8e3;
+            padding: 25px 26px;
+            border-radius: 7px;
         }
 
         .feature-label {
-            color: #9cabbc;
-            font-size: 12px;
-            letter-spacing: 1.2px;
+            color: #9fb5ce;
+            font-size: 11px;
+            letter-spacing: 1.7px;
             text-transform: uppercase;
-            margin-bottom: 8px;
+            margin-bottom: 11px;
         }
 
-        .feature h3 { font-size: 21px; }
+        .feature h3 {
+            font-size: 21px;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 a {
+            color: #e4edf7;
+        }
+
+        .feature h3 a:hover {
+            color: #a9c9ed;
+        }
 
         .equation {
             overflow-x: auto;
-            background: #101010;
-            border: 1px solid #303030;
-            padding: 13px 16px;
-            margin: 18px 0;
-            color: #e1e1e1;
+            background: #111316;
+            border: 1px solid #343a43;
+            padding: 15px;
+            margin: 20px 0;
+            color: #e5eaf0;
             font-family: Georgia, "Times New Roman", serif;
-            font-size: 18px;
+            font-size: 19px;
             text-align: center;
+            border-radius: 4px;
         }
 
         .feature-meta {
-            color: #a8a8a8;
+            color: #a5aab1;
             font-size: 13px;
+            margin-top: 18px;
         }
+
+        .feature-link {
+            display: inline-block;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        /* RESEARCH INTERESTS */
 
         .research-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px 28px;
+            gap: 23px 30px;
         }
 
         .research-item {
-            border-left: 1px solid #555555;
-            padding-left: 14px;
+            border-left: 2px solid #526a83;
+            padding-left: 15px;
+        }
+
+        .research-item h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
         }
 
         .research-item p {
-            color: #aaaaaa;
+            color: #a9aaad;
             font-size: 14px;
             margin: 0;
+            line-height: 1.65;
         }
+
+        /* PROJECT LIST */
 
         .project-list {
             list-style: none;
@@ -199,30 +292,76 @@
         }
 
         .project-list li {
-            padding: 13px 0;
-            border-bottom: 1px solid #292929;
+            padding: 15px 0;
+            border-bottom: 1px solid #292c30;
         }
 
-        .project-list li:last-child { border-bottom: 0; }
+        .project-list li:last-child {
+            border-bottom: 0;
+        }
+
+        .project-list a {
+            color: #b6cee9;
+            font-size: 15px;
+        }
+
+        .project-list a:hover {
+            color: #ffffff;
+        }
 
         .project-list span {
             display: block;
-            color: #999999;
+            color: #92979e;
             font-size: 13px;
+            margin-top: 3px;
         }
+
+        .all-projects {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        /* CONTACT */
 
         .social-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 20px;
+            gap: 11px;
             list-style: none;
             padding: 0;
             margin: 20px 0 0;
-            font-size: 14px;
         }
 
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 15px;
+            border: 1px solid #383e47;
+            border-radius: 25px;
+            background: #191c21;
+            color: #cbd8e6;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+
+        .social-links a:hover {
+            background: #252b33;
+            border-color: #7896b8;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .social-links svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        /* FOOTER */
+
         footer {
-            border-top: 1px solid #303030;
+            border-top: 1px solid #2c2f34;
             padding: 25px 0;
         }
 
@@ -231,17 +370,44 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 12px;
-            color: #999999;
-            font-size: 14px;
+            color: #92979e;
+            font-size: 13px;
         }
 
-        @media (max-width: 650px) {
-            .wrapper { padding: 0 22px; }
+        .footer-content a {
+            color: #a9c3df;
+        }
 
-            main { padding: 32px 0 40px; }
+        /* MOBILE */
+
+        @media (max-width: 650px) {
+            .wrapper {
+                padding: 0 22px;
+            }
+
+            main {
+                padding: 38px 0 45px;
+            }
+
+            .hero {
+                margin-bottom: 38px;
+            }
 
             .research-grid {
                 grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .feature {
+                padding: 20px;
+            }
+
+            .actions {
+                gap: 9px;
+            }
+
+            .action-link {
+                padding: 9px 14px;
             }
         }
     </style>
@@ -262,7 +428,10 @@
         <!-- INTRODUCTION -->
 
         <section class="hero">
-            <div class="eyebrow">Data Science · Statistical Research</div>
+
+            <div class="eyebrow">
+                Data Science · Statistical Research
+            </div>
 
             <h1>Sujay Rao</h1>
 
@@ -281,11 +450,60 @@
             </p>
 
             <div class="actions">
+
+                <!-- CV: upload your PDF to assets/Sujay_Rao_CV.pdf -->
+
+                <a class="action-link primary"
+                   href="/assets/Sujay_Rao_CV.pdf"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <path d="M14 2v6h6"/>
+                        <path d="M12 12v6"/>
+                        <path d="m9 15 3 3 3-3"/>
+                    </svg>
+
+                    Download CV
+                </a>
+
+                <!-- Replace placeholder with your actual LinkedIn URL -->
+
+                <a class="action-link"
+                   href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="currentColor"
+                         aria-hidden="true">
+                        <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52zM7.94 18.5H4.98V9h2.96v9.5zM6.46 7.7a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42zM19 18.5h-2.96v-4.62c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.7H9.76V9h2.84v1.3h.04c.4-.75 1.36-1.54 2.8-1.54 3 0 3.56 1.98 3.56 4.56v5.18z"/>
+                    </svg>
+
+                    LinkedIn
+                </a>
+
                 <a class="action-link"
                    href="https://github.com/hte-1313"
-                   target="_blank" rel="noopener noreferrer">
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="currentColor"
+                         aria-hidden="true">
+                        <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.05c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.78 2.23 2.77 1.7.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.25-5.11 5.52.4.35.75 1.03.75 2.08V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9z"/>
+                    </svg>
+
                     GitHub
                 </a>
+
             </div>
         </section>
 
@@ -293,12 +511,17 @@
         <!-- FLAGSHIP PROJECT -->
 
         <section class="section">
+
             <div class="feature">
-                <div class="feature-label">Flagship research project</div>
+
+                <div class="feature-label">
+                    Flagship research project
+                </div>
 
                 <h3>
                     <a href="https://github.com/hte-1313/reverse-bayesian-imprinting-analysis"
-                       target="_blank" rel="noopener noreferrer">
+                       target="_blank"
+                       rel="noopener noreferrer">
                         Reverse Bayesian Imprinting Analysis (RBIA)
                     </a>
                 </h3>
@@ -341,10 +564,13 @@
                     model, observation assumptions and priors.
                 </p>
 
-                <a href="https://github.com/hte-1313/reverse-bayesian-imprinting-analysis"
-                   target="_blank" rel="noopener noreferrer">
+                <a class="feature-link"
+                   href="https://github.com/hte-1313/reverse-bayesian-imprinting-analysis"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     Explore RBIA on GitHub &#8599;
                 </a>
+
             </div>
         </section>
 
@@ -352,9 +578,11 @@
         <!-- RESEARCH INTERESTS -->
 
         <section class="section">
+
             <h2>Research Interests</h2>
 
             <div class="research-grid">
+
                 <div class="research-item">
                     <h3>Bayesian Inference</h3>
                     <p>
@@ -387,66 +615,87 @@
                         econometrics and computational methods.
                     </p>
                 </div>
+
             </div>
         </section>
 
 
-        <!-- SELECTED WORK -->
+        <!-- SELECTED PROJECTS -->
 
         <section class="section">
+
             <h2>Selected Projects</h2>
 
             <ul class="project-list">
+
                 <li>
                     <a href="https://github.com/hte-1313/sentinel"
-                       target="_blank" rel="noopener noreferrer">
+                       target="_blank"
+                       rel="noopener noreferrer">
                         Sentinel — Distributed Predictive Infrastructure Analytics
                     </a>
-                    <span>Kafka · Apache Flink · Distributed Systems</span>
+                    <span>
+                        Kafka · Apache Flink · Distributed Systems
+                    </span>
                 </li>
 
                 <li>
                     <a href="https://github.com/hte-1313/st498_CAPSTONE"
-                       target="_blank" rel="noopener noreferrer">
+                       target="_blank"
+                       rel="noopener noreferrer">
                         Multimodal ETF Factor Modelling
                     </a>
-                    <span>Computer Vision · CLIP · Quantitative Finance</span>
+                    <span>
+                        Computer Vision · CLIP · Quantitative Finance
+                    </span>
                 </li>
 
                 <li>
                     <a href="https://github.com/hte-1313/fii-dii-market-ml"
-                       target="_blank" rel="noopener noreferrer">
+                       target="_blank"
+                       rel="noopener noreferrer">
                         Bayesian Market Risk Modelling
                     </a>
-                    <span>Bayesian Machine Learning · Game Theory</span>
+                    <span>
+                        Bayesian Machine Learning · Game Theory
+                    </span>
                 </li>
 
                 <li>
                     <a href="https://github.com/hte-1313/multiasset-decision-discipline-pipeline"
-                       target="_blank" rel="noopener noreferrer">
+                       target="_blank"
+                       rel="noopener noreferrer">
                         Multi-Asset Decision Pipeline
                     </a>
-                    <span>Apache Spark · Financial Machine Learning</span>
+                    <span>
+                        Apache Spark · Financial Machine Learning
+                    </span>
                 </li>
 
                 <li>
                     <a href="https://github.com/hte-1313/karnataka-spice-price-forecasting"
-                       target="_blank" rel="noopener noreferrer">
+                       target="_blank"
+                       rel="noopener noreferrer">
                         Commodity Price Forecasting
                     </a>
-                    <span>Econometrics · Time Series · Forecasting</span>
+                    <span>
+                        Econometrics · Time Series · Forecasting
+                    </span>
                 </li>
+
             </ul>
 
-            <p style="margin-top:20px;">
-                <a href="/projects/">View all projects &#8594;</a>
-            </p>
+            <a class="all-projects" href="/projects/">
+                View all projects &#8594;
+            </a>
+
         </section>
 
 
         <!-- CONTACT -->
 
         <section class="section">
+
             <h2>Contact</h2>
 
             <p>
@@ -455,19 +704,57 @@
             </p>
 
             <ul class="social-links">
+
                 <li>
                     <a href="mailto:sujay.rao.work@gmail.com">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+                            <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
+                            <path d="m3 6 9 7 9-7"/>
+                        </svg>
+
                         Email
                     </a>
                 </li>
 
                 <li>
                     <a href="https://github.com/hte-1313"
-                       target="_blank" rel="noopener noreferrer">
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="currentColor"
+                             aria-hidden="true">
+                            <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.05c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.78 2.23 2.77 1.7.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.25-5.11 5.52.4.35.75 1.03.75 2.08V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9z"/>
+                        </svg>
+
                         GitHub
                     </a>
                 </li>
+
+                <li>
+                    <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="currentColor"
+                             aria-hidden="true">
+                            <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52zM7.94 18.5H4.98V9h2.96v9.5zM6.46 7.7a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42zM19 18.5h-2.96v-4.62c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.7H9.76V9h2.84v1.3h.04c.4-.75 1.36-1.54 2.8-1.54 3 0 3.56 1.98 3.56 4.56v5.18z"/>
+                        </svg>
+
+                        LinkedIn
+                    </a>
+                </li>
+
             </ul>
+
         </section>
 
     </div>
@@ -476,10 +763,13 @@
 <footer>
     <div class="wrapper">
         <div class="footer-content">
+
             <a href="mailto:sujay.rao.work@gmail.com">
                 sujay.rao.work@gmail.com
             </a>
+
             <span>Hosted on GitHub Pages</span>
+
         </div>
     </div>
 </footer>
