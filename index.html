@@ -9,6 +9,20 @@
 
     <title>Sujay Rao | Data Scientist</title>
 
+    <!-- Mathematical equation rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+            }
+        };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
     <style>
         * {
             box-sizing: border-box;
@@ -233,23 +247,48 @@
             color: #a9c9ed;
         }
 
+        .feature h4 {
+            color: #c6d8eb;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.5;
+            margin: 29px 0 12px;
+        }
+
         .equation {
             overflow-x: auto;
             background: #111316;
             border: 1px solid #343a43;
-            padding: 15px;
+            padding: 18px 15px;
             margin: 20px 0;
             color: #e5eaf0;
-            font-family: Georgia, "Times New Roman", serif;
-            font-size: 19px;
-            text-align: center;
             border-radius: 4px;
+            text-align: center;
+        }
+
+        .equation mjx-container {
+            color: #e5eaf0 !important;
+            max-width: 100%;
         }
 
         .feature-meta {
             color: #a5aab1;
             font-size: 13px;
             margin-top: 18px;
+        }
+
+        .feature-meta strong {
+            color: #c5d5e6;
+            font-weight: 500;
+        }
+
+        .feature-meta ul {
+            padding-left: 20px;
+            margin: 9px 0 15px;
+        }
+
+        .feature-meta li {
+            margin-bottom: 5px;
         }
 
         .feature-link {
@@ -409,6 +448,11 @@
             .action-link {
                 padding: 9px 14px;
             }
+
+            .equation {
+                padding: 15px 8px;
+                font-size: 14px;
+            }
         }
     </style>
 </head>
@@ -508,9 +552,9 @@
         </section>
 
 
-        <!-- FLAGSHIP PROJECT -->
+        <!-- FLAGSHIP PROJECT: RBIA -->
 
-        <section class="section">
+        <section class="section" id="rbia">
 
             <div class="feature">
 
@@ -527,41 +571,212 @@
                 </h3>
 
                 <p>
-                    RBIA is an experimental scientific Python library
-                    for probabilistic historical reconstruction from
-                    incomplete present-day evidence. It investigates
-                    whether observable statistical patterns can be
-                    used to infer probabilities over explicitly defined
-                    candidate historical conditions.
+                    Reverse Bayesian Imprinting Analysis (RBIA) is an
+                    experimental open-source scientific Python library
+                    exploring how historical conditions can be
+                    probabilistically reconstructed from present-day
+                    observations. It approaches this problem as a
+                    Bayesian inverse problem: rather than predicting
+                    observations from known historical conditions,
+                    the objective is to infer plausible historical
+                    conditions from the evidence they may have left behind.
                 </p>
 
                 <p>
-                    Its mathematical foundation is a Bayesian inverse
-                    problem. A forward model maps candidate historical
-                    hypotheses to expected present-day observations;
-                    a likelihood represents the discrepancy between
-                    those expectations and measured data; and prior
-                    probabilities are updated to obtain a posterior
-                    distribution over the candidate histories.
+                    The framework is organised around three connected
+                    stages, linking the mathematical representation
+                    of historical hypotheses to Bayesian inference
+                    and uncertainty quantification.
+                </p>
+
+
+                <!-- 1. FORWARD MODELLING -->
+
+                <h4>
+                    1. Forward Modelling: Describing How Observations Arise
+                </h4>
+
+                <p>
+                    The starting point is a set of candidate historical
+                    hypotheses. Each hypothesis represents a possible
+                    underlying historical condition. A forward model
+                    describes how that condition could generate the
+                    observations available today.
                 </p>
 
                 <div class="equation">
-                    P(H | X) = P(X | H) P(H) / P(X)
+                    \[
+                    \mathbf{X}
+                    =
+                    f(H_i;\boldsymbol{\theta})
+                    +
+                    \boldsymbol{\varepsilon}
+                    \]
                 </div>
 
                 <p>
-                    The library also explores uncertainty quantification,
-                    posterior entropy, credible sets, prior sensitivity,
-                    predictive calibration and bootstrap evaluation.
-                    Potential applications include scientific problems
-                    where historical states are not directly observable
-                    but may have left measurable effects in current data.
+                    In this formulation, \(H_i\) represents a candidate
+                    historical hypothesis, while \(f\) describes the
+                    process connecting that hypothesis to present-day
+                    observations. The parameter vector
+                    \(\boldsymbol{\theta}\) governs the forward model,
+                    and \(\boldsymbol{\varepsilon}\) captures observational
+                    noise and model discrepancy. The resulting
+                    \(\mathbf{X}\) represents the evidence available
+                    for analysis.
                 </p>
 
+                <p>
+                    This stage establishes the relationship between
+                    a hypothesised past and the observations that
+                    might be expected to result from it.
+                </p>
+
+
+                <!-- 2. BAYESIAN INVERSION -->
+
+                <h4>
+                    2. Bayesian Inversion: Evaluating Historical Hypotheses
+                </h4>
+
+                <p>
+                    Once a probabilistic observation model has been
+                    specified, Bayesian inference provides a principled
+                    method for updating the plausibility of each
+                    candidate hypothesis. The likelihood measures
+                    how compatible the observed evidence is with
+                    a particular hypothesis:
+                </p>
+
+                <div class="equation">
+                    \[
+                    \mathcal{L}(H_i;\mathbf{X})
+                    =
+                    P(\mathbf{X}\mid H_i)
+                    \]
+                </div>
+
+                <p>
+                    Combining this likelihood with prior beliefs
+                    produces the posterior distribution:
+                </p>
+
+                <div class="equation">
+                    \[
+                    P(H_i\mid\mathbf{X})
+                    =
+                    \frac{
+                    P(\mathbf{X}\mid H_i)\,P(H_i)
+                    }{
+                    P(\mathbf{X})
+                    }
+                    \]
+                </div>
+
+                <p>
+                    The denominator is the marginal likelihood,
+                    also known as the Bayesian evidence. For a finite
+                    set of mutually exclusive and exhaustive hypotheses,
+                    it is given by:
+                </p>
+
+                <div class="equation">
+                    \[
+                    P(\mathbf{X})
+                    =
+                    \sum_{j=1}^{K}
+                    P(\mathbf{X}\mid H_j)\,P(H_j)
+                    \]
+                </div>
+
+                <p>
+                    The posterior therefore balances two sources
+                    of information: prior plausibility and compatibility
+                    with observed evidence. Rather than producing
+                    a single deterministic reconstruction, the
+                    framework represents uncertainty across competing
+                    historical explanations.
+                </p>
+
+
+                <!-- 3. UNCERTAINTY QUANTIFICATION -->
+
+                <h4>
+                    3. Uncertainty Quantification: Measuring Confidence
+                    in the Reconstruction
+                </h4>
+
+                <p>
+                    A posterior distribution is more informative
+                    than a single best-fitting hypothesis because
+                    it describes how probability is distributed
+                    across the alternatives. Its uncertainty can
+                    be summarised using Shannon entropy:
+                </p>
+
+                <div class="equation">
+                    \[
+                    \mathcal{H}_{\mathrm{post}}
+                    =
+                    -\sum_{i=1}^{K}
+                    P(H_i\mid\mathbf{X})
+                    \log P(H_i\mid\mathbf{X})
+                    \]
+                </div>
+
+                <p>
+                    Lower posterior entropy indicates that probability
+                    is concentrated around a smaller number of
+                    hypotheses. Higher entropy indicates that
+                    probability is distributed more broadly,
+                    reflecting greater uncertainty about the
+                    underlying historical condition.
+                </p>
+
+                <p>
+                    This distinction is important: a reconstruction
+                    should not only identify which hypothesis is
+                    most plausible, but also communicate how strongly
+                    the available evidence supports that conclusion.
+                </p>
+
+
+                <!-- RESEARCH DIRECTIONS -->
+
+                <div class="feature-meta">
+
+                    <strong>Research directions</strong>
+
+                    <ul>
+                        <li>
+                            Bayesian inverse modelling and
+                            probabilistic reconstruction.
+                        </li>
+                        <li>
+                            Posterior uncertainty quantification
+                            and credible hypothesis sets.
+                        </li>
+                        <li>
+                            Sensitivity to prior assumptions
+                            and model specification.
+                        </li>
+                        <li>
+                            Predictive calibration and empirical
+                            evaluation of inference.
+                        </li>
+                    </ul>
+
+                </div>
+
                 <p class="feature-meta">
-                    Experimental research software. Inference is
-                    conditional on the specified hypotheses, forward
-                    model, observation assumptions and priors.
+                    RBIA is an experimental scientific software project.
+                    Its inferential conclusions are conditional on the
+                    candidate hypotheses, forward model, likelihood
+                    specification, observational assumptions and
+                    prior distributions. The framework is intended
+                    as a foundation for exploring these methods,
+                    rather than a claim that historical conditions
+                    can be uniquely recovered from arbitrary observations.
                 </p>
 
                 <a class="feature-link"
