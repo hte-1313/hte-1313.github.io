@@ -1,0 +1,1064 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Bayesian Market Risk | Sujay Rao</title>
+  <meta name="description" content="An interactive demonstration of Bayesian modelling and downside risk analysis using market return data.">
+  <meta name="theme-color" content="#0b0d10">
+
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #11151a;
+      --surface-2: #171c23;
+      --border: #252d37;
+      --text: #edf1f5;
+      --muted: #9ba7b4;
+      --accent: #9bb9d5;
+      --green: #8dc9a5;
+      --red: #e59b9b;
+      --yellow: #e4c78b;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behaviour: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button, textarea, input {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--text);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .back-link {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .hero {
+      padding: 68px 0 42px;
+      max-width: 780px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      font-size: 0.75rem;
+      font-weight: 650;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.7rem);
+      line-height: 1.1;
+      letter-spacing: -0.055em;
+      margin: 0 0 22px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin: 0 0 8px;
+    }
+
+    p {
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .hero-copy {
+      font-size: 1.08rem;
+      max-width: 700px;
+    }
+
+    .section {
+      margin: 34px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 18px;
+    }
+
+    .section-heading p {
+      max-width: 720px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .input-panel {
+      grid-row: span 2;
+    }
+
+    label {
+      display: block;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 9px;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 190px;
+      resize: vertical;
+      background: #0c1015;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      padding: 13px;
+      line-height: 1.7;
+      font-size: 0.9rem;
+    }
+
+    textarea:focus, input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .help {
+      font-size: 0.82rem;
+      margin-top: 9px;
+    }
+
+    .control {
+      margin-top: 24px;
+    }
+
+    .control-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .control-row label {
+      margin: 0;
+    }
+
+    .control-value {
+      color: var(--accent);
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .primary-button {
+      background: var(--accent);
+      color: #101820;
+      border-color: var(--accent);
+    }
+
+    .primary-button:hover {
+      background: #b4cce2;
+    }
+
+    .secondary-button {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .secondary-button:hover {
+      border-color: var(--accent);
+    }
+
+    .error {
+      color: var(--red);
+      font-size: 0.88rem;
+      margin-top: 12px;
+      min-height: 1.4em;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 17px;
+      min-width: 0;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-bottom: 7px;
+    }
+
+    .metric-value {
+      color: var(--text);
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      font-weight: 650;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-note {
+      color: var(--muted);
+      font-size: 0.76rem;
+      margin-top: 5px;
+    }
+
+    .risk-value {
+      color: var(--red);
+    }
+
+    .positive-value {
+      color: var(--green);
+    }
+
+    .chart-wrap {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 190px;
+    }
+
+    .chart-caption {
+      font-size: 0.78rem;
+      margin-top: 10px;
+    }
+
+    .interpretation {
+      border-left: 2px solid var(--accent);
+      padding: 4px 0 4px 16px;
+      margin-top: 16px;
+    }
+
+    .interpretation p {
+      margin: 0;
+    }
+
+    .formula {
+      background: #0c1015;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 17px;
+      color: var(--text);
+      overflow-x: auto;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      margin: 14px 0;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .method-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 19px;
+    }
+
+    .method-card p {
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    .small-note {
+      font-size: 0.83rem;
+    }
+
+    .status {
+      display: inline-block;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--green);
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      margin-bottom: 16px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 65px;
+      padding: 25px 0 35px;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    @media (max-width: 760px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .input-panel {
+        grid-row: auto;
+      }
+
+      .method-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .panel {
+        padding: 19px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        width: min(100% - 28px, 1080px);
+      }
+
+      .metrics {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .metric {
+        padding: 12px;
+      }
+
+      .metric-value {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">Sujay Rao</a>
+      <a class="back-link" href="/">← Back to main website</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="eyebrow">Interactive research demonstration</div>
+      <h1>Bayesian Market Risk</h1>
+
+      <p class="hero-copy">
+        Markets rarely behave in exactly the same way from one period to
+        the next. This project explores how Bayesian modelling can help
+        make sense of changing market conditions and the risks that come
+        with them.
+      </p>
+
+      <p>
+        You can enter a series of market returns, adjust the level of
+        downside risk you want to examine, and see how the model responds.
+        The aim is to make the assumptions and results easy to follow.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="status">Live interactive model</div>
+        <h2>Explore the model</h2>
+        <p>
+          Start with the example data or replace it with your own returns.
+          The figures and charts will update when you run the model.
+        </p>
+      </div>
+
+      <div class="dashboard">
+
+        <div class="panel input-panel">
+          <h2>Market data</h2>
+          <p class="small-note">
+            Enter returns as percentages, separated by commas or new lines.
+            For example, enter 2.1 for a return of 2.1%.
+          </p>
+
+          <label for="returns">Historical returns (%)</label>
+          <textarea id="returns" spellcheck="false">1.2, -0.8, 2.1, 0.6, -1.4, 1.8, 0.9, -2.2, 1.5, 0.4,
+-0.6, 2.4, -1.1, 1.3, 0.7, -0.9, 1.9, -1.7, 0.5, 1.1,
+-2.8, 0.8, 1.6, -0.4, 2.0, -1.3, 0.3, 1.4, -0.7, 0.9,
+-3.2, 1.1, 0.6, -1.5, 2.2, -0.3, 1.7, -2.0, 0.8, 1.3,
+-1.0, 0.4, 2.5, -1.8, 0.7, -0.5, 1.6, -2.4</textarea>
+
+          <p class="help">
+            Use one consistent frequency, such as monthly or daily returns.
+            The model treats each observation as one period.
+          </p>
+
+          <div class="control">
+            <div class="control-row">
+              <label for="threshold">Downside threshold</label>
+              <span class="control-value" id="thresholdValue">-2.0%</span>
+            </div>
+            <input
+              id="threshold"
+              type="range"
+              min="-10"
+              max="0"
+              step="0.5"
+              value="-2"
+            >
+            <p class="help">
+              This is the return level used to define a downside event.
+            </p>
+          </div>
+
+          <div class="button-row">
+            <button class="primary-button" id="runButton">
+              Run model
+            </button>
+            <button class="secondary-button" id="resetButton">
+              Reset example
+            </button>
+          </div>
+
+          <div class="error" id="error" role="alert"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Bayesian estimates</h2>
+          <p class="small-note">
+            What the model estimates after taking the observed returns
+            into account.
+          </p>
+
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-label">Posterior mean return</div>
+              <div class="metric-value" id="posteriorMean">—</div>
+              <div class="metric-note">Per observation</div>
+            </div>
+
+            <div class="metric">
+              <div class="metric-label">Posterior uncertainty</div>
+              <div class="metric-value" id="meanUncertainty">—</div>
+              <div class="metric-note">Standard deviation of mean</div>
+            </div>
+
+            <div class="metric">
+              <div class="metric-label">Downside probability</div>
+              <div class="metric-value risk-value" id="downsideProbability">—</div>
+              <div class="metric-note">Probability below threshold</div>
+            </div>
+
+            <div class="metric">
+              <div class="metric-label">Predictive volatility</div>
+              <div class="metric-value" id="predictiveVolatility">—</div>
+              <div class="metric-note">Per observation</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Historical risk</h2>
+          <p class="small-note">
+            Risk measures calculated directly from the observations.
+          </p>
+
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-label">Historical VaR (5%)</div>
+              <div class="metric-value" id="historicalVaR">—</div>
+              <div class="metric-note">Lower-tail return percentile</div>
+            </div>
+
+            <div class="metric">
+              <div class="metric-label">Historical expected shortfall</div>
+              <div class="metric-value risk-value" id="expectedShortfall">—</div>
+              <div class="metric-note">Average of the worst 5% of returns</div>
+            </div>
+
+            <div class="metric">
+              <div class="metric-label">Observations</div>
+              <div class="metric-value" id="observationCount">—</div>
+              <div class="metric-note">Number of data points</div>
+            </div>
+
+            <div class="metric">
+              <div class="metric-label">Recent volatility</div>
+              <div class="metric-value" id="recentVolatility">—</div>
+              <div class="metric-note">Last 12 observations, or fewer</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h2>What the data looks like</h2>
+        <p>
+          Each bar represents one return observation. The chart gives a
+          quick view of the gains and losses in the sample.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="chart-wrap">
+          <canvas id="returnsChart" role="img"
+            aria-label="Chart of historical market returns"></canvas>
+          <p class="chart-caption">
+            Historical returns, expressed as percentages. The horizontal
+            line marks zero return.
+          </p>
+        </div>
+
+        <div class="interpretation">
+          <h3>Reading the results</h3>
+          <p id="interpretation">
+            Run the model to see a short interpretation of the results.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h2>How the model works</h2>
+        <p>
+          The demonstration uses a simple Bayesian model to show how
+          prior assumptions and observed market returns combine.
+        </p>
+      </div>
+
+      <div class="method-grid">
+        <div class="method-card">
+          <h3>1. Start with a prior</h3>
+          <p>
+            The model begins with a prior belief about the average return.
+            Here, the prior mean is zero, with a modest level of uncertainty.
+          </p>
+        </div>
+
+        <div class="method-card">
+          <h3>2. Update with data</h3>
+          <p>
+            Observed returns are used to update the prior. The posterior
+            estimate reflects both the data and the assumptions made
+            before seeing it.
+          </p>
+        </div>
+
+        <div class="method-card">
+          <h3>3. Examine downside risk</h3>
+          <p>
+            The updated model estimates the probability of a return falling
+            below the chosen threshold. Historical VaR and expected
+            shortfall provide a separate view of past losses.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h2>The Bayesian update</h2>
+        <p>
+          For clarity, this version uses a normal likelihood with a fixed
+          variance estimated from the observed sample. A normal prior is
+          placed on the unknown mean return.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>Posterior distribution of the mean</h3>
+        <div class="formula">
+          Posterior variance = 1 / (1 / prior variance + n / sample variance)
+        </div>
+        <div class="formula">
+          Posterior mean = Posterior variance ×
+          (prior mean / prior variance + n × sample mean / sample variance)
+        </div>
+
+        <p class="small-note">
+          The posterior predictive distribution also accounts for
+          observation-level volatility. The downside probability is the
+          estimated probability that the next observation falls below
+          the selected threshold.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h2>Important limitations</h2>
+      </div>
+
+      <div class="panel">
+        <p>
+          This is an educational research demonstration, not an investment
+          tool. It uses a simplified normal model and assumes that returns
+          are independent and drawn from a stable distribution.
+        </p>
+
+        <p>
+          Real financial returns can have heavy tails, volatility clustering,
+          changing correlations and abrupt regime shifts. A normal model
+          will not fully capture these features.
+        </p>
+
+        <p>
+          The recent-volatility figure is a descriptive comparison, not
+          a formal regime-switching model. The results depend on the
+          selected data, the prior assumptions and the model specification.
+          They should not be interpreted as reliable forecasts of future
+          market losses.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        Bayesian Market Risk · Research demonstration by Sujay Rao
+      </p>
+      <p>
+        <a href="/">Return to the main website</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const exampleReturns = [
+      1.2, -0.8, 2.1, 0.6, -1.4, 1.8, 0.9, -2.2,
+      1.5, 0.4, -0.6, 2.4, -1.1, 1.3, 0.7, -0.9,
+      1.9, -1.7, 0.5, 1.1, -2.8, 0.8, 1.6, -0.4,
+      2.0, -1.3, 0.3, 1.4, -0.7, 0.9, -3.2, 1.1,
+      0.6, -1.5, 2.2, -0.3, 1.7, -2.0, 0.8, 1.3,
+      -1.0, 0.4, 2.5, -1.8, 0.7, -0.5, 1.6, -2.4
+    ];
+
+    const elements = {
+      returns: document.getElementById("returns"),
+      threshold: document.getElementById("threshold"),
+      thresholdValue: document.getElementById("thresholdValue"),
+      error: document.getElementById("error"),
+      posteriorMean: document.getElementById("posteriorMean"),
+      meanUncertainty: document.getElementById("meanUncertainty"),
+      downsideProbability: document.getElementById("downsideProbability"),
+      predictiveVolatility: document.getElementById("predictiveVolatility"),
+      historicalVaR: document.getElementById("historicalVaR"),
+      expectedShortfall: document.getElementById("expectedShortfall"),
+      observationCount: document.getElementById("observationCount"),
+      recentVolatility: document.getElementById("recentVolatility"),
+      interpretation: document.getElementById("interpretation"),
+      chart: document.getElementById("returnsChart")
+    };
+
+    const PRIOR_MEAN = 0;
+    const PRIOR_SD = 1.5;
+
+    function mean(values) {
+      return values.reduce((sum, value) => sum + value, 0) / values.length;
+    }
+
+    function variance(values, centre) {
+      if (values.length < 2) return 0;
+
+      return values.reduce(
+        (sum, value) => sum + Math.pow(value - centre, 2),
+        0
+      ) / (values.length - 1);
+    }
+
+    function standardDeviation(values) {
+      return Math.sqrt(variance(values, mean(values)));
+    }
+
+    function normalCDF(x) {
+      // Approximation to the standard normal cumulative distribution.
+      const sign = x < 0 ? -1 : 1;
+      const z = Math.abs(x) / Math.sqrt(2);
+      const t = 1 / (1 + 0.3275911 * z);
+
+      const erf =
+        1 -
+        (((((1.061405429 * t - 1.453152027) * t)
+          + 1.421413741) * t
+          - 0.284496736) * t
+          + 0.254829592) * t *
+          Math.exp(-z * z);
+
+      return 0.5 * (1 + sign * erf);
+    }
+
+    function quantile(values, probability) {
+      const sorted = [...values].sort((a, b) => a - b);
+      const position = (sorted.length - 1) * probability;
+      const lower = Math.floor(position);
+      const upper = Math.ceil(position);
+
+      if (lower === upper) return sorted[lower];
+
+      const weight = position - lower;
+
+      return sorted[lower] * (1 - weight) +
+        sorted[upper] * weight;
+    }
+
+    function parseReturns() {
+      const raw = elements.returns.value.trim();
+
+      if (!raw) {
+        throw new Error("Please enter some return observations.");
+      }
+
+      const values = raw
+        .split(/[\s,;]+/)
+        .filter(value => value.length > 0)
+        .map(Number);
+
+      if (values.some(value => !Number.isFinite(value))) {
+        throw new Error("Please check the data. Every observation must be a valid number.");
+      }
+
+      if (values.length < 5) {
+        throw new Error("Please enter at least five observations.");
+      }
+
+      if (values.length > 5000) {
+        throw new Error("Please use no more than 5,000 observations.");
+      }
+
+      return values;
+    }
+
+    function formatPercent(value) {
+      return value.toFixed(2) + "%";
+    }
+
+    function runModel() {
+      elements.error.textContent = "";
+
+      let returns;
+
+      try {
+        returns = parseReturns();
+      } catch (error) {
+        elements.error.textContent = error.message;
+        return;
+      }
+
+      const threshold = Number(elements.threshold.value);
+      const n = returns.length;
+      const sampleMean = mean(returns);
+      const sampleVariance = variance(returns, sampleMean);
+      const sampleSD = Math.sqrt(sampleVariance);
+
+      if (sampleVariance <= 0) {
+        elements.error.textContent =
+          "The returns have no variation. Please enter data with different values.";
+        return;
+      }
+
+      // Normal-normal Bayesian update for the unknown mean.
+      const priorVariance = PRIOR_SD * PRIOR_SD;
+
+      const posteriorVariance = 1 / (
+        1 / priorVariance + n / sampleVariance
+      );
+
+      const posteriorMean = posteriorVariance * (
+        PRIOR_MEAN / priorVariance +
+        n * sampleMean / sampleVariance
+      );
+
+      const posteriorSD = Math.sqrt(posteriorVariance);
+
+      // Posterior predictive variance includes observation noise
+      // and uncertainty about the unknown mean.
+      const predictiveSD = Math.sqrt(
+        sampleVariance + posteriorVariance
+      );
+
+      const downsideProbability = normalCDF(
+        (threshold - posteriorMean) / predictiveSD
+      ) * 100;
+
+      // Historical 5% VaR and expected shortfall.
+      const historicalVaR = quantile(returns, 0.05);
+
+      const sorted = [...returns].sort((a, b) => a - b);
+      const tailCount = Math.max(1, Math.ceil(n * 0.05));
+      const worstReturns = sorted.slice(0, tailCount);
+      const expectedShortfall = mean(worstReturns);
+
+      // Compare recent volatility with full-sample volatility.
+      const recentReturns = returns.slice(-Math.min(12, n));
+      const recentSD = standardDeviation(recentReturns);
+
+      elements.posteriorMean.textContent =
+        formatPercent(posteriorMean);
+
+      elements.meanUncertainty.textContent =
+        formatPercent(posteriorSD);
+
+      elements.downsideProbability.textContent =
+        downsideProbability.toFixed(1) + "%";
+
+      elements.predictiveVolatility.textContent =
+        formatPercent(predictiveSD);
+
+      elements.historicalVaR.textContent =
+        formatPercent(historicalVaR);
+
+      elements.expectedShortfall.textContent =
+        formatPercent(expectedShortfall);
+
+      elements.observationCount.textContent = n.toLocaleString("en-GB");
+
+      elements.recentVolatility.textContent =
+        formatPercent(recentSD);
+
+      updateInterpretation({
+        sampleMean,
+        sampleSD,
+        posteriorMean,
+        downsideProbability,
+        threshold,
+        recentSD,
+        n
+      });
+
+      drawChart(returns);
+    }
+
+    function updateInterpretation(result) {
+      const {
+        sampleMean,
+        sampleSD,
+        posteriorMean,
+        downsideProbability,
+        threshold,
+        recentSD,
+        n
+      } = result;
+
+      const recentRatio = recentSD / sampleSD;
+
+      let volatilityText;
+
+      if (recentRatio > 1.25) {
+        volatilityText =
+          "Recent returns have been more volatile than the full sample.";
+      } else if (recentRatio < 0.75) {
+        volatilityText =
+          "Recent returns have been less volatile than the full sample.";
+      } else {
+        volatilityText =
+          "Recent volatility is broadly in line with the full sample.";
+      }
+
+      let riskText;
+
+      if (downsideProbability >= 30) {
+        riskText =
+          "The model assigns a relatively high probability to returns falling below your chosen threshold.";
+      } else if (downsideProbability >= 10) {
+        riskText =
+          "The model identifies a meaningful downside probability, although the estimate depends on the assumptions and data.";
+      } else {
+        riskText =
+          "The estimated probability of falling below your chosen threshold is relatively low under this model.";
+      }
+
+      elements.interpretation.textContent =
+        `Across ${n} observations, the average historical return was ` +
+        `${formatPercent(sampleMean)}. After incorporating the prior, ` +
+        `the estimated average return is ${formatPercent(posteriorMean)}. ` +
+        `${riskText} ${volatilityText} These results describe the sample ` +
+        `and the assumptions of the model; they are not a forecast or a guarantee.`;
+    }
+
+    function drawChart(values) {
+      const canvas = elements.chart;
+      const rect = canvas.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+
+      canvas.width = Math.max(1, Math.floor(rect.width * ratio));
+      canvas.height = Math.max(1, Math.floor(190 * ratio));
+
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      const width = rect.width;
+      const height = 190;
+      const padding = { top: 12, right: 8, bottom: 18, left: 8 };
+
+      const plotWidth = width - padding.left - padding.right;
+      const plotHeight = height - padding.top - padding.bottom;
+
+      const maximum = Math.max(...values, 0);
+      const minimum = Math.min(...values, 0);
+      const range = Math.max(maximum - minimum, 1);
+
+      const y = value =>
+        padding.top + ((maximum - value) / range) * plotHeight;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Zero-return reference line.
+      const zeroY = y(0);
+
+      ctx.beginPath();
+      ctx.moveTo(padding.left, zeroY);
+      ctx.lineTo(width - padding.right, zeroY);
+      ctx.strokeStyle = "#65717e";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const gap = 2;
+      const barWidth = Math.max(
+        1,
+        (plotWidth - gap * (values.length - 1)) / values.length
+      );
+
+      values.forEach((value, index) => {
+        const x = padding.left + index * (barWidth + gap);
+        const valueY = y(value);
+        const top = Math.min(valueY, zeroY);
+        const barHeight = Math.max(1, Math.abs(zeroY - valueY));
+
+        ctx.fillStyle = value >= 0 ? "#8dc9a5" : "#d88d8d";
+        ctx.fillRect(x, top, barWidth, barHeight);
+      });
+
+      ctx.fillStyle = "#9ba7b4";
+      ctx.font = "11px sans-serif";
+      ctx.fillText("Positive", padding.left, 11);
+      ctx.textAlign = "right";
+      ctx.fillText("Negative", width - padding.right, height - 2);
+      ctx.textAlign = "left";
+    }
+
+    elements.threshold.addEventListener("input", () => {
+      elements.thresholdValue.textContent =
+        Number(elements.threshold.value).toFixed(1) + "%";
+      runModel();
+    });
+
+    document.getElementById("runButton").addEventListener("click", runModel);
+
+    document.getElementById("resetButton").addEventListener("click", () => {
+      elements.returns.value = exampleReturns.join(", ");
+      elements.threshold.value = -2;
+      elements.thresholdValue.textContent = "-2.0%";
+      runModel();
+    });
+
+    window.addEventListener("resize", () => {
+      try {
+        drawChart(parseReturns());
+      } catch (_) {
+        // Keep the current page usable if the input is temporarily invalid.
+      }
+    });
+
+    // Run the example when the page first opens.
+    runModel();
+  </script>
+
+</body>
+</html>
