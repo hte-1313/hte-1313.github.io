@@ -5,11 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <meta name="description" content="Sujay Rao — Data Scientist specialising in Bayesian modelling, quantitative research, machine learning and statistical computing.">
+    <meta name="description" content="Sujay Rao — Data Scientist working across Bayesian inference, quantitative research, machine learning and statistical computing.">
+    <meta name="theme-color" content="#111418">
 
-    <title>Sujay Rao | Data Scientist</title>
+    <title>Sujay Rao | Data Science & Quantitative Research</title>
 
-    <!-- Mathematical equation rendering -->
     <script>
         window.MathJax = {
             tex: {
@@ -17,80 +17,137 @@
                 displayMath: [['\\[', '\\]']]
             },
             options: {
-                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+                skipHtmlTags: [
+                    'script', 'noscript', 'style',
+                    'textarea', 'pre', 'code'
+                ]
             }
         };
     </script>
     <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
     <style>
+        :root {
+            color-scheme: dark;
+
+            --background: #111418;
+            --surface: #171c22;
+            --surface-soft: #1b2129;
+            --border: #2a313a;
+
+            --text: #d9dee5;
+            --text-bright: #f0f2f5;
+            --muted: #9ba5b1;
+
+            --accent: #a9c5e4;
+            --accent-strong: #c5d9ef;
+
+            --content-width: 880px;
+        }
+
         * {
             box-sizing: border-box;
         }
 
         html {
-            color-scheme: dark;
             scroll-behavior: smooth;
+            scroll-padding-top: 30px;
         }
 
         body {
+            min-height: 100vh;
             margin: 0;
-            background: #111214;
-            color: #d5d5d5;
-            font-family: -apple-system, BlinkMacSystemFont,
-                "Segoe UI", Helvetica, Arial, sans-serif;
-            font-size: 16px;
-            line-height: 1.7;
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
+
+            background: var(--background);
+            color: var(--text);
+
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Helvetica,
+                Arial,
+                sans-serif;
+
+            font-size: 15.5px;
+            line-height: 1.75;
+            letter-spacing: 0.005em;
+
             -webkit-font-smoothing: antialiased;
-        }
-
-        .wrapper {
-            width: 100%;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 30px;
-        }
-
-        header {
-            border-top: 3px solid #7896b8;
-            border-bottom: 1px solid #292c30;
-            background: #111214;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            min-height: 68px;
-        }
-
-        .site-title {
-            color: #eeeeee;
-            font-size: 24px;
-            font-weight: 400;
-            letter-spacing: -0.8px;
+            text-rendering: optimizeLegibility;
         }
 
         a {
-            color: #91b8e3;
+            color: var(--accent);
             text-decoration: none;
         }
 
         a:hover {
-            text-decoration: none;
+            color: #ffffff;
         }
 
         a:focus-visible {
-            outline: 2px solid #91b8e3;
-            outline-offset: 4px;
+            outline: 2px solid var(--accent);
+            outline-offset: 5px;
+            border-radius: 3px;
+        }
+
+        p {
+            margin: 0 0 17px;
+        }
+
+        .wrapper {
+            width: min(100% - 56px, var(--content-width));
+            margin-inline: auto;
+        }
+
+        /* ACCESSIBILITY */
+
+        .skip-link {
+            position: absolute;
+            top: -60px;
+            left: 20px;
+            z-index: 10;
+
+            padding: 9px 14px;
+            border-radius: 4px;
+
+            background: var(--accent-strong);
+            color: #111418;
+        }
+
+        .skip-link:focus {
+            top: 12px;
+        }
+
+        /* HEADER */
+
+        header {
+            border-top: 3px solid #7896b8;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            min-height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .site-title {
+            color: var(--text-bright);
+            font-size: 21px;
+            font-weight: 500;
+            letter-spacing: -0.7px;
         }
 
         .nav-link {
-            font-size: 14px;
-            color: #b8c9dc;
+            color: #b8c7d8;
+            font-size: 13px;
             transition: color 0.2s ease;
         }
 
@@ -98,93 +155,110 @@
             color: #ffffff;
         }
 
+        /* MAIN LAYOUT */
+
         main {
             flex: 1;
-            padding: 55px 0 60px;
+            padding: 66px 0 75px;
         }
 
         .hero {
-            display: block;
-            margin-bottom: 52px;
+            margin-bottom: 65px;
         }
 
         .eyebrow {
-            color: #91a8c1;
+            margin-bottom: 16px;
+
+            color: #9aafc6;
             font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2.1px;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 13px;
         }
 
         h1 {
-            color: #f0f0f0;
-            font-size: clamp(34px, 5vw, 46px);
-            line-height: 1.2;
-            font-weight: 400;
-            letter-spacing: -1.5px;
-            margin: 0 0 14px;
+            margin: 0 0 12px;
+
+            color: var(--text-bright);
+            font-size: clamp(38px, 6vw, 50px);
+            font-weight: 450;
+            line-height: 1.15;
+            letter-spacing: -1.9px;
         }
 
         .headline {
-            color: #a9c3df;
+            margin-bottom: 27px;
+
+            color: var(--accent);
             font-size: 17px;
             line-height: 1.6;
-            margin: 0 0 22px;
+            letter-spacing: 0.005em;
         }
 
-        .hero p {
-            margin: 0 0 16px;
+        .hero-copy {
+            max-width: 760px;
+            color: #c1c8d1;
+            font-size: 15.5px;
+            line-height: 1.85;
         }
 
-        p {
-            margin: 0 0 16px;
+        .hero-copy p {
+            margin-bottom: 16px;
         }
 
-        /* SOCIAL AND CV BUTTONS */
+        /* PROFILE LINKS */
 
         .actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 27px;
+            gap: 11px;
+            margin-top: 29px;
         }
 
         .action-link {
+            min-height: 41px;
+
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 9px;
-            padding: 10px 17px;
-            border: 1px solid #383e47;
-            border-radius: 30px;
-            background: #191c21;
-            color: #dce4ed;
+
+            padding: 9px 16px;
+
+            border: 1px solid #39434f;
+            border-radius: 5px;
+
+            background: #191e25;
+            color: #d7e0ea;
+
             font-size: 13px;
             font-weight: 500;
-            letter-spacing: 0.15px;
+            letter-spacing: 0.01em;
+
             transition:
                 background 0.2s ease,
                 border-color 0.2s ease,
-                transform 0.2s ease,
-                color 0.2s ease;
+                color 0.2s ease,
+                transform 0.2s ease;
         }
 
         .action-link:hover {
-            background: #252b33;
-            border-color: #7896b8;
-            color: #ffffff;
             transform: translateY(-2px);
+            border-color: #7896b8;
+            background: #222a34;
+            color: #ffffff;
         }
 
         .action-link.primary {
-            background: #dce7f3;
-            color: #151a20;
-            border-color: #dce7f3;
+            border-color: #c1d4e8;
+            background: #c1d4e8;
+            color: #151b22;
         }
 
         .action-link.primary:hover {
-            background: #ffffff;
-            border-color: #ffffff;
+            border-color: #e1ebf5;
+            background: #e1ebf5;
+            color: #111418;
         }
 
         .action-link svg {
@@ -193,108 +267,176 @@
             flex-shrink: 0;
         }
 
-        /* SECTIONS */
+        /* SECTION STRUCTURE */
 
         .section {
-            border-top: 1px solid #2c2f34;
-            padding: 35px 0;
+            padding: 43px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
         }
 
         h2 {
-            color: #e8e8e8;
-            font-size: 23px;
-            font-weight: 400;
-            letter-spacing: -0.5px;
-            margin: 0 0 19px;
+            margin: 0 0 8px;
+
+            color: var(--text-bright);
+            font-size: 24px;
+            font-weight: 450;
+            letter-spacing: -0.65px;
+            line-height: 1.35;
+        }
+
+        .section-intro {
+            max-width: 700px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.75;
         }
 
         h3 {
-            color: #dedede;
-            font-size: 18px;
-            font-weight: 400;
             margin: 0 0 9px;
+
+            color: #e2e7ed;
+            font-size: 17px;
+            font-weight: 500;
+            line-height: 1.5;
         }
 
-        /* FLAGSHIP PROJECT */
+        /* RBIA FEATURE */
 
         .feature {
-            background: linear-gradient(135deg, #1b2027, #17191d);
-            border: 1px solid #343c47;
+            padding: 29px 30px 27px;
+
+            border: 1px solid #343e49;
             border-left: 3px solid #91b8e3;
-            padding: 25px 26px;
-            border-radius: 7px;
+            border-radius: 5px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #1b222b 0%,
+                    #171c22 75%
+                );
         }
 
         .feature-label {
-            color: #9fb5ce;
-            font-size: 11px;
-            letter-spacing: 1.7px;
+            margin-bottom: 12px;
+
+            color: #a9c2dd;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.9px;
             text-transform: uppercase;
-            margin-bottom: 11px;
         }
 
         .feature h3 {
+            margin-bottom: 16px;
             font-size: 21px;
-            line-height: 1.4;
-            margin-bottom: 15px;
+            letter-spacing: -0.35px;
         }
 
         .feature h3 a {
-            color: #e4edf7;
+            color: #e5edf6;
         }
 
         .feature h3 a:hover {
-            color: #a9c9ed;
+            color: #b8d5f3;
+        }
+
+        .feature p {
+            color: #c1c8d1;
+            font-size: 14.5px;
+            line-height: 1.8;
         }
 
         .feature h4 {
-            color: #c6d8eb;
-            font-size: 16px;
-            font-weight: 500;
+            margin: 32px 0 12px;
+
+            color: #d1e0ef;
+            font-size: 15.5px;
+            font-weight: 600;
+            letter-spacing: -0.1px;
             line-height: 1.5;
-            margin: 29px 0 12px;
         }
 
         .equation {
+            max-width: 100%;
             overflow-x: auto;
-            background: #111316;
-            border: 1px solid #343a43;
-            padding: 18px 15px;
-            margin: 20px 0;
-            color: #e5eaf0;
+
+            margin: 19px 0 21px;
+            padding: 19px 14px;
+
+            border: 1px solid #303a45;
             border-radius: 4px;
+
+            background: #12171d;
+            color: #e4ebf3;
+
             text-align: center;
+            scrollbar-width: thin;
         }
 
         .equation mjx-container {
-            color: #e5eaf0 !important;
             max-width: 100%;
+            color: #e4ebf3 !important;
+        }
+
+        .equation mjx-container[display="true"] {
+            margin: 0.25em 0 !important;
         }
 
         .feature-meta {
-            color: #a5aab1;
+            margin-top: 25px;
+            padding-top: 20px;
+
+            border-top: 1px solid #303943;
+
+            color: var(--muted);
             font-size: 13px;
-            margin-top: 18px;
+            line-height: 1.75;
         }
 
         .feature-meta strong {
-            color: #c5d5e6;
-            font-weight: 500;
+            display: block;
+            margin-bottom: 9px;
+
+            color: #d1dfed;
+            font-size: 13px;
+            font-weight: 600;
         }
 
         .feature-meta ul {
-            padding-left: 20px;
-            margin: 9px 0 15px;
+            margin: 0;
+            padding-left: 19px;
         }
 
         .feature-meta li {
             margin-bottom: 5px;
+            padding-left: 2px;
+        }
+
+        .scope-note {
+            margin-top: 20px !important;
+            color: #9faab6 !important;
+            font-size: 13px !important;
         }
 
         .feature-link {
-            display: inline-block;
-            margin-top: 5px;
-            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+
+            margin-top: 6px;
+
+            color: #b8d1ec;
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+
+        .feature-link:hover {
+            color: #ffffff;
         }
 
         /* RESEARCH INTERESTS */
@@ -302,37 +444,41 @@
         .research-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 23px 30px;
+            gap: 27px 38px;
         }
 
         .research-item {
-            border-left: 2px solid #526a83;
-            padding-left: 15px;
+            padding-left: 16px;
+            border-left: 2px solid #526b85;
         }
 
         .research-item h3 {
-            font-size: 16px;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
+            font-size: 15px;
         }
 
         .research-item p {
-            color: #a9aaad;
-            font-size: 14px;
             margin: 0;
-            line-height: 1.65;
+            color: var(--muted);
+            font-size: 13.5px;
+            line-height: 1.75;
         }
 
-        /* PROJECT LIST */
+        /* PROJECTS */
 
         .project-list {
-            list-style: none;
-            padding: 0;
             margin: 0;
+            padding: 0;
+            list-style: none;
         }
 
         .project-list li {
-            padding: 15px 0;
-            border-bottom: 1px solid #292c30;
+            padding: 17px 0;
+            border-bottom: 1px solid #292f36;
+        }
+
+        .project-list li:first-child {
+            padding-top: 0;
         }
 
         .project-list li:last-child {
@@ -340,8 +486,13 @@
         }
 
         .project-list a {
-            color: #b6cee9;
+            display: inline-block;
+            margin-bottom: 3px;
+
+            color: #c0d5ec;
             font-size: 15px;
+            font-weight: 500;
+            line-height: 1.55;
         }
 
         .project-list a:hover {
@@ -350,95 +501,144 @@
 
         .project-list span {
             display: block;
-            color: #92979e;
+            max-width: 720px;
+
+            color: var(--muted);
             font-size: 13px;
-            margin-top: 3px;
+            line-height: 1.65;
         }
 
         .all-projects {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
             margin-top: 15px;
-            font-size: 14px;
+
+            color: #b8d1ec;
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+
+        .all-projects:hover {
+            color: #ffffff;
         }
 
         /* CONTACT */
 
+        .contact-copy {
+            max-width: 650px;
+            color: #bdc5ce;
+            font-size: 14.5px;
+        }
+
         .social-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 11px;
-            list-style: none;
-            padding: 0;
+            gap: 10px;
+
             margin: 20px 0 0;
+            padding: 0;
+            list-style: none;
         }
 
         .social-links a {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 9px 15px;
-            border: 1px solid #383e47;
-            border-radius: 25px;
-            background: #191c21;
+
+            padding: 8px 13px;
+
+            border: 1px solid #39434f;
+            border-radius: 4px;
+
+            background: #191e25;
             color: #cbd8e6;
+
             font-size: 13px;
-            transition: all 0.2s ease;
+
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
         }
 
         .social-links a:hover {
-            background: #252b33;
             border-color: #7896b8;
+            background: #222a34;
             color: #ffffff;
-            transform: translateY(-2px);
         }
 
         .social-links svg {
             width: 15px;
             height: 15px;
+            flex-shrink: 0;
         }
 
         /* FOOTER */
 
         footer {
-            border-top: 1px solid #2c2f34;
-            padding: 25px 0;
+            border-top: 1px solid var(--border);
+            padding: 23px 0;
         }
 
         .footer-content {
             display: flex;
+            align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 12px;
-            color: #92979e;
-            font-size: 13px;
+            gap: 10px;
+
+            color: #89939e;
+            font-size: 12px;
         }
 
         .footer-content a {
             color: #a9c3df;
         }
 
-        /* MOBILE */
+        /* RESPONSIVE */
 
         @media (max-width: 650px) {
             .wrapper {
-                padding: 0 22px;
+                width: min(100% - 40px, var(--content-width));
             }
 
             main {
-                padding: 38px 0 45px;
+                padding: 44px 0 52px;
             }
 
             .hero {
-                margin-bottom: 38px;
+                margin-bottom: 45px;
+            }
+
+            h1 {
+                font-size: 39px;
+            }
+
+            .headline {
+                font-size: 15px;
+            }
+
+            .section {
+                padding: 33px 0;
+            }
+
+            .feature {
+                padding: 22px 19px;
+            }
+
+            .feature h3 {
+                font-size: 19px;
+            }
+
+            .feature p {
+                font-size: 14px;
             }
 
             .research-grid {
                 grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .feature {
-                padding: 20px;
+                gap: 21px;
             }
 
             .actions {
@@ -446,12 +646,47 @@
             }
 
             .action-link {
-                padding: 9px 14px;
+                padding: 9px 12px;
+                font-size: 12.5px;
             }
 
             .equation {
-                padding: 15px 8px;
-                font-size: 14px;
+                padding: 17px 8px;
+                font-size: 13px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .wrapper {
+                width: min(100% - 32px, var(--content-width));
+            }
+
+            .actions {
+                gap: 8px;
+            }
+
+            .action-link {
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
             }
         }
     </style>
@@ -459,43 +694,59 @@
 
 <body>
 
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <header>
     <nav class="wrapper" aria-label="Main navigation">
         <a class="site-title" href="/">Sujay Rao</a>
-        <a class="nav-link" href="/projects/">Projects</a>
+        <a class="nav-link" href="/projects/">Projects <span aria-hidden="true">↗</span></a>
     </nav>
 </header>
 
-<main>
+<main id="main-content">
     <div class="wrapper">
 
         <!-- INTRODUCTION -->
 
-        <section class="hero">
+        <section class="hero" aria-labelledby="intro-title">
 
             <div class="eyebrow">
                 Data Science · Statistical Research
             </div>
 
-            <h1>Sujay Rao</h1>
+            <h1 id="intro-title">Sujay Rao</h1>
 
             <p class="headline">
                 Data Scientist | Bayesian Modelling |
                 Quantitative Research | Machine Learning
             </p>
 
-            <p>
-                I'm a Data Scientist with an MSc in Data Science
-                and an academic background in economics. My work
-                focuses on mathematical modelling, statistical
-                inference and machine learning, particularly
-                their applications to complex economic, financial
-                and computational systems.
-            </p>
+            <div class="hero-copy">
+                <p>
+                    I'm a Data Scientist with an MSc in Data Science
+                    and an academic background in economics. I'm
+                    interested in how mathematical and statistical
+                    methods can help explain complex systems, particularly
+                    in economics, finance and computational research.
+                </p>
+
+                <p>
+                    Much of my work sits at the intersection of
+                    Bayesian inference, machine learning and quantitative
+                    modelling. I enjoy taking ideas that are mathematically
+                    interesting and working through what it takes to
+                    turn them into practical, reproducible software.
+                </p>
+
+                <p>
+                    My projects range from developing an open-source
+                    framework for Bayesian inverse problems to exploring
+                    visual representations of financial markets and
+                    building data pipelines for distributed systems.
+                </p>
+            </div>
 
             <div class="actions">
-
-                <!-- CV: upload your PDF to assets/Sujay_Rao_CV.pdf -->
 
                 <a class="action-link primary"
                    href="/assets/Sujay_Rao_CV.pdf"
@@ -517,8 +768,6 @@
 
                     Download CV
                 </a>
-
-                <!-- Replace placeholder with your actual LinkedIn URL -->
 
                 <a class="action-link"
                    href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME/"
@@ -554,7 +803,7 @@
 
         <!-- FLAGSHIP PROJECT: RBIA -->
 
-        <section class="section" id="rbia">
+        <section class="section" id="rbia" aria-labelledby="rbia-title">
 
             <div class="feature">
 
@@ -562,7 +811,7 @@
                     Flagship research project
                 </div>
 
-                <h3>
+                <h3 id="rbia-title">
                     <a href="https://github.com/hte-1313/reverse-bayesian-imprinting-analysis"
                        target="_blank"
                        rel="noopener noreferrer">
@@ -572,36 +821,33 @@
 
                 <p>
                     Reverse Bayesian Imprinting Analysis (RBIA) is an
-                    experimental open-source scientific Python library
-                    exploring how historical conditions can be
-                    probabilistically reconstructed from present-day
-                    observations. It approaches this problem as a
-                    Bayesian inverse problem: rather than predicting
-                    observations from known historical conditions,
-                    the objective is to infer plausible historical
-                    conditions from the evidence they may have left behind.
+                    experimental open-source Python library exploring
+                    how historical conditions might be inferred from
+                    present-day observations. The central idea is to
+                    approach historical reconstruction as a Bayesian
+                    inverse problem: instead of asking what observations
+                    a known set of conditions would produce, we start
+                    with the observations and assess which underlying
+                    conditions are most plausible.
                 </p>
 
                 <p>
-                    The framework is organised around three connected
-                    stages, linking the mathematical representation
-                    of historical hypotheses to Bayesian inference
-                    and uncertainty quantification.
+                    The framework brings together three stages:
+                    modelling how evidence arises, updating the
+                    plausibility of competing explanations, and
+                    quantifying the uncertainty that remains.
                 </p>
 
-
-                <!-- 1. FORWARD MODELLING -->
-
                 <h4>
-                    1. Forward Modelling: Describing How Observations Arise
+                    1. Forward Modelling — Connecting Hypotheses to Evidence
                 </h4>
 
                 <p>
-                    The starting point is a set of candidate historical
-                    hypotheses. Each hypothesis represents a possible
-                    underlying historical condition. A forward model
-                    describes how that condition could generate the
-                    observations available today.
+                    The process begins with a collection of candidate
+                    historical hypotheses. Each represents a possible
+                    underlying condition. A forward model describes
+                    how a particular hypothesis could give rise to
+                    the observations available today.
                 </p>
 
                 <div class="equation">
@@ -615,37 +861,26 @@
                 </div>
 
                 <p>
-                    In this formulation, \(H_i\) represents a candidate
-                    historical hypothesis, while \(f\) describes the
-                    process connecting that hypothesis to present-day
-                    observations. The parameter vector
-                    \(\boldsymbol{\theta}\) governs the forward model,
-                    and \(\boldsymbol{\varepsilon}\) captures observational
-                    noise and model discrepancy. The resulting
-                    \(\mathbf{X}\) represents the evidence available
-                    for analysis.
+                    Here, \(H_i\) denotes a candidate hypothesis,
+                    \(f\) is the forward model, and
+                    \(\boldsymbol{\theta}\) represents its parameters.
+                    The term \(\boldsymbol{\varepsilon}\) accounts for
+                    observational noise and model discrepancy, while
+                    \(\mathbf{X}\) denotes the evidence being analysed.
+                    Together, these elements describe the assumed
+                    relationship between a possible past and its
+                    observable consequences.
                 </p>
-
-                <p>
-                    This stage establishes the relationship between
-                    a hypothesised past and the observations that
-                    might be expected to result from it.
-                </p>
-
-
-                <!-- 2. BAYESIAN INVERSION -->
 
                 <h4>
-                    2. Bayesian Inversion: Evaluating Historical Hypotheses
+                    2. Bayesian Inversion — Updating the Evidence
                 </h4>
 
                 <p>
-                    Once a probabilistic observation model has been
-                    specified, Bayesian inference provides a principled
-                    method for updating the plausibility of each
-                    candidate hypothesis. The likelihood measures
-                    how compatible the observed evidence is with
-                    a particular hypothesis:
+                    With an observation model in place, Bayesian
+                    inference provides a way to compare competing
+                    hypotheses. The likelihood expresses how compatible
+                    the observed data are with a particular explanation:
                 </p>
 
                 <div class="equation">
@@ -657,8 +892,9 @@
                 </div>
 
                 <p>
-                    Combining this likelihood with prior beliefs
-                    produces the posterior distribution:
+                    The likelihood is then combined with the prior
+                    probability assigned to each hypothesis to obtain
+                    its posterior probability:
                 </p>
 
                 <div class="equation">
@@ -674,10 +910,9 @@
                 </div>
 
                 <p>
-                    The denominator is the marginal likelihood,
-                    also known as the Bayesian evidence. For a finite
-                    set of mutually exclusive and exhaustive hypotheses,
-                    it is given by:
+                    For a finite collection of mutually exclusive
+                    and exhaustive hypotheses, the marginal likelihood
+                    in the denominator is:
                 </p>
 
                 <div class="equation">
@@ -690,28 +925,26 @@
                 </div>
 
                 <p>
-                    The posterior therefore balances two sources
-                    of information: prior plausibility and compatibility
-                    with observed evidence. Rather than producing
-                    a single deterministic reconstruction, the
-                    framework represents uncertainty across competing
-                    historical explanations.
+                    This update balances prior assumptions with the
+                    evidence supplied by the observations. A hypothesis
+                    may initially appear plausible, but its posterior
+                    probability will depend on how well it accounts
+                    for the data relative to the alternatives. The
+                    result is a distribution over possible explanations,
+                    rather than a single reconstruction presented
+                    with unwarranted certainty.
                 </p>
 
-
-                <!-- 3. UNCERTAINTY QUANTIFICATION -->
-
                 <h4>
-                    3. Uncertainty Quantification: Measuring Confidence
-                    in the Reconstruction
+                    3. Uncertainty Quantification — Understanding What Remains Unknown
                 </h4>
 
                 <p>
-                    A posterior distribution is more informative
-                    than a single best-fitting hypothesis because
-                    it describes how probability is distributed
-                    across the alternatives. Its uncertainty can
-                    be summarised using Shannon entropy:
+                    The posterior distribution also provides a way
+                    to assess how much uncertainty remains after
+                    observing the evidence. One summary is Shannon
+                    entropy, which measures how dispersed probability
+                    is across the candidate hypotheses:
                 </p>
 
                 <div class="equation">
@@ -725,65 +958,50 @@
                 </div>
 
                 <p>
-                    Lower posterior entropy indicates that probability
-                    is concentrated around a smaller number of
-                    hypotheses. Higher entropy indicates that
-                    probability is distributed more broadly,
-                    reflecting greater uncertainty about the
-                    underlying historical condition.
+                    Lower entropy indicates that posterior probability
+                    is concentrated around fewer hypotheses. Higher
+                    entropy indicates that probability is spread more
+                    evenly across the alternatives. Neither outcome
+                    should be interpreted in isolation: the result
+                    depends on the candidate hypotheses, the model
+                    assumptions and the information contained in
+                    the observations.
                 </p>
 
                 <p>
-                    This distinction is important: a reconstruction
-                    should not only identify which hypothesis is
-                    most plausible, but also communicate how strongly
-                    the available evidence supports that conclusion.
+                    This matters because a useful reconstruction
+                    should communicate not only which explanation
+                    is most plausible, but also how much confidence
+                    the available evidence warrants.
                 </p>
 
-
-                <!-- RESEARCH DIRECTIONS -->
-
                 <div class="feature-meta">
-
-                    <strong>Research directions</strong>
+                    <strong>Areas of investigation</strong>
 
                     <ul>
-                        <li>
-                            Bayesian inverse modelling and
-                            probabilistic reconstruction.
-                        </li>
-                        <li>
-                            Posterior uncertainty quantification
-                            and credible hypothesis sets.
-                        </li>
-                        <li>
-                            Sensitivity to prior assumptions
-                            and model specification.
-                        </li>
-                        <li>
-                            Predictive calibration and empirical
-                            evaluation of inference.
-                        </li>
+                        <li>Bayesian inverse modelling and probabilistic reconstruction.</li>
+                        <li>Posterior uncertainty and credible hypothesis sets.</li>
+                        <li>Sensitivity to prior assumptions and model specification.</li>
+                        <li>Predictive calibration and empirical evaluation.</li>
                     </ul>
-
                 </div>
 
-                <p class="feature-meta">
+                <p class="scope-note">
                     RBIA is an experimental scientific software project.
-                    Its inferential conclusions are conditional on the
-                    candidate hypotheses, forward model, likelihood
-                    specification, observational assumptions and
-                    prior distributions. The framework is intended
-                    as a foundation for exploring these methods,
-                    rather than a claim that historical conditions
-                    can be uniquely recovered from arbitrary observations.
+                    Its inferences are conditional on the candidate
+                    hypotheses, forward model, likelihood specification,
+                    observational assumptions and prior distributions.
+                    It is a framework for exploring probabilistic
+                    reconstruction, not a claim that historical
+                    conditions can always be uniquely recovered
+                    from present-day observations.
                 </p>
 
                 <a class="feature-link"
                    href="https://github.com/hte-1313/reverse-bayesian-imprinting-analysis"
                    target="_blank"
                    rel="noopener noreferrer">
-                    Explore RBIA on GitHub &#8599;
+                    Explore the project on GitHub <span aria-hidden="true">↗</span>
                 </a>
 
             </div>
@@ -792,9 +1010,15 @@
 
         <!-- RESEARCH INTERESTS -->
 
-        <section class="section">
+        <section class="section" aria-labelledby="research-title">
 
-            <h2>Research Interests</h2>
+            <div class="section-heading">
+                <h2 id="research-title">Research Interests</h2>
+                <p class="section-intro">
+                    The themes that connect my work across statistical
+                    research, economics and computational methods.
+                </p>
+            </div>
 
             <div class="research-grid">
 
@@ -810,23 +1034,23 @@
                 <div class="research-item">
                     <h3>Quantitative Finance</h3>
                     <p>
-                        Asset pricing, factor models, financial
+                        Asset pricing, factor modelling, financial
                         forecasting and empirical market analysis.
                     </p>
                 </div>
 
                 <div class="research-item">
-                    <h3>Game Theory & Economics</h3>
+                    <h3>Economics & Decision Theory</h3>
                     <p>
                         Strategic interactions, decision modelling,
-                        economic systems and institutional behaviour.
+                        economic systems and applied game theory.
                     </p>
                 </div>
 
                 <div class="research-item">
                     <h3>Statistical & Machine Learning</h3>
                     <p>
-                        Time-series modelling, statistical learning,
+                        Time-series analysis, statistical learning,
                         econometrics and computational methods.
                     </p>
                 </div>
@@ -837,9 +1061,15 @@
 
         <!-- SELECTED PROJECTS -->
 
-        <section class="section">
+        <section class="section" aria-labelledby="projects-title">
 
-            <h2>Selected Projects</h2>
+            <div class="section-heading">
+                <h2 id="projects-title">Selected Projects</h2>
+                <p class="section-intro">
+                    A selection of work spanning quantitative research,
+                    statistical modelling and data-intensive systems.
+                </p>
+            </div>
 
             <ul class="project-list">
 
@@ -850,7 +1080,10 @@
                         Sentinel — Distributed Predictive Infrastructure Analytics
                     </a>
                     <span>
-                        Kafka · Apache Flink · Distributed Systems
+                        An evolving distributed-systems project exploring
+                        telemetry ingestion, stream processing and
+                        uncertainty-aware infrastructure analytics.
+                        Kafka · Apache Flink · Python · Java
                     </span>
                 </li>
 
@@ -861,7 +1094,10 @@
                         Multimodal ETF Factor Modelling
                     </a>
                     <span>
-                        Computer Vision · CLIP · Quantitative Finance
+                        An investigation into whether visual representations
+                        of financial market data can provide additional
+                        information for quantitative factor research.
+                        Computer Vision · CLIP · PCA · Asset Pricing
                     </span>
                 </li>
 
@@ -872,7 +1108,10 @@
                         Bayesian Market Risk Modelling
                     </a>
                     <span>
-                        Bayesian Machine Learning · Game Theory
+                        A regime-aware approach to downside risk modelling
+                        using market-flow interactions and hierarchical
+                        Bayesian methods.
+                        HMMs · PyMC · Bayesian Regression
                     </span>
                 </li>
 
@@ -883,6 +1122,9 @@
                         Multi-Asset Decision Pipeline
                     </a>
                     <span>
+                        A distributed machine-learning pipeline for
+                        multi-asset analysis, feature engineering and
+                        walk-forward evaluation.
                         Apache Spark · Financial Machine Learning
                     </span>
                 </li>
@@ -894,14 +1136,17 @@
                         Commodity Price Forecasting
                     </a>
                     <span>
-                        Econometrics · Time Series · Forecasting
+                        District-level forecasting of Karnataka
+                        agricultural commodity prices, with an emphasis
+                        on predictive uncertainty and decision support.
+                        Econometrics · Time Series · Conformal Prediction
                     </span>
                 </li>
 
             </ul>
 
             <a class="all-projects" href="/projects/">
-                View all projects &#8594;
+                View all projects <span aria-hidden="true">→</span>
             </a>
 
         </section>
@@ -909,20 +1154,24 @@
 
         <!-- CONTACT -->
 
-        <section class="section">
+        <section class="section" aria-labelledby="contact-title">
 
-            <h2>Contact</h2>
+            <div class="section-heading">
+                <h2 id="contact-title">Get in Touch</h2>
+            </div>
 
-            <p>
-                I'm interested in research, data science and
-                quantitative modelling opportunities.
+            <p class="contact-copy">
+                I'm always interested in thoughtful conversations
+                around data science, quantitative research and
+                applied statistical modelling. For professional
+                enquiries or project discussions, feel free to get
+                in touch.
             </p>
 
             <ul class="social-links">
 
                 <li>
                     <a href="mailto:sujay.rao.work@gmail.com">
-
                         <svg viewBox="0 0 24 24"
                              fill="none"
                              stroke="currentColor"
@@ -933,23 +1182,7 @@
                             <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
                             <path d="m3 6 9 7 9-7"/>
                         </svg>
-
                         Email
-                    </a>
-                </li>
-
-                <li>
-                    <a href="https://github.com/hte-1313"
-                       target="_blank"
-                       rel="noopener noreferrer">
-
-                        <svg viewBox="0 0 24 24"
-                             fill="currentColor"
-                             aria-hidden="true">
-                            <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.05c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.78 2.23 2.77 1.7.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.25-5.11 5.52.4.35.75 1.03.75 2.08V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9z"/>
-                        </svg>
-
-                        GitHub
                     </a>
                 </li>
 
@@ -957,13 +1190,11 @@
                     <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME/"
                        target="_blank"
                        rel="noopener noreferrer">
-
                         <svg viewBox="0 0 24 24"
                              fill="currentColor"
                              aria-hidden="true">
                             <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52zM7.94 18.5H4.98V9h2.96v9.5zM6.46 7.7a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42zM19 18.5h-2.96v-4.62c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.7H9.76V9h2.84v1.3h.04c.4-.75 1.36-1.54 2.8-1.54 3 0 3.56 1.98 3.56 4.56v5.18z"/>
                         </svg>
-
                         LinkedIn
                     </a>
                 </li>
@@ -983,7 +1214,7 @@
                 sujay.rao.work@gmail.com
             </a>
 
-            <span>Hosted on GitHub Pages</span>
+            <span>Designed and maintained by Sujay Rao · GitHub Pages</span>
 
         </div>
     </div>
