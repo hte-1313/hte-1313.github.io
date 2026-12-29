@@ -113,6 +113,242 @@ ul{padding-left:20px}
  .sector-row{grid-template-columns:105px 1fr 52px;gap:7px}
 }
 </style>
+
+ /* =========================================
+   DARK THEME — MARKET RISK LAB
+   ========================================= */
+
+:root {
+  --bg: #090d14;
+  --surface: #111722;
+  --surface2: #192230;
+  --ink: #edf1f7;
+  --muted: #929daf;
+  --line: #263244;
+
+  --blue: #6b9cff;
+  --blue-soft: #172b49;
+
+  --green: #45c99a;
+  --green-soft: #12372d;
+
+  --red: #f07878;
+  --red-soft: #3b2027;
+
+  --amber: #e6b85c;
+  --amber-soft: #392f1b;
+
+  --shadow: 0 10px 35px rgba(0,0,0,.22);
+  --radius: 20px;
+}
+
+/* Main background */
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Navigation */
+
+.topbar {
+  background: rgba(9,13,20,.88);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  color: var(--ink);
+}
+
+.navright {
+  color: var(--muted);
+}
+
+/* Typography */
+
+.hero p,
+.section-head p,
+.subtle,
+.kpi-label,
+.kpi-note {
+  color: var(--muted);
+}
+
+/* Cards */
+
+.card {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+}
+
+.manual-item {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+/* Controls */
+
+.field select {
+  background: #151e2b;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.field select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-soft);
+}
+
+/* Buttons */
+
+.btn {
+  background: #151e2b;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn:hover {
+  background: #202c3d;
+}
+
+.btn.primary {
+  background: #3478ed;
+  border-color: #3478ed;
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: #4989f5;
+}
+
+/* Charts */
+
+.chartbox {
+  background: #0d1420;
+  border-color: var(--line);
+}
+
+/* Institutional flow panels */
+
+.flowbox {
+  background: var(--surface2);
+}
+
+/* Progress bars */
+
+.track {
+  background: #283344;
+}
+
+/* Tables */
+
+th {
+  color: var(--muted);
+  border-bottom-color: var(--line);
+}
+
+td {
+  border-bottom-color: #202b3a;
+}
+
+/* Status tags */
+
+.tag {
+  background: #202b3a;
+  color: #b6c1d1;
+}
+
+.tag.good {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.tag.warn {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.tag.bad {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+/* Information panels */
+
+.notice {
+  background: #142641;
+  color: #a9caff;
+}
+
+.warning {
+  background: #342a19;
+  color: #f0cb79;
+}
+
+/* Manual and expandable sections */
+
+details {
+  border-top-color: var(--line);
+}
+
+summary {
+  color: var(--ink);
+}
+
+details p,
+details li {
+  color: var(--muted);
+}
+
+/* Footer */
+
+.footer {
+  border-top-color: var(--line);
+  color: var(--muted);
+}
+
+/* Links */
+
+a {
+  color: var(--blue);
+}
+
+/* Regime legend */
+
+.legend {
+  color: var(--muted);
+}
+
+/* File upload label */
+
+.file-label {
+  color: var(--ink);
+}
+
+/* Smooth visual transitions */
+
+.card,
+.btn,
+.manual-item,
+.flowbox,
+.chartbox {
+  transition: background .2s ease, border-color .2s ease;
+}
+
+/* Text selection */
+
+::selection {
+  background: #315b99;
+  color: #fff;
+}
+
+/* Scrollbar */
+
+* {
+  scrollbar-color: #35445a #0b111b;
+  scrollbar-width: thin;
+}
 </head>
 
 <body>
