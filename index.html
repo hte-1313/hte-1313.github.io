@@ -3,17 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Sujay Rao — Data Science, Statistical Modelling, Bayesian Inference and Quantitative Finance.">
-    <title>Sujay Rao</title>
+    <meta name="description" content="Sujay Rao — Data Scientist specialising in Bayesian modelling, quantitative research, machine learning and statistical computing.">
+    <title>Sujay Rao | Data Scientist</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
-        html {
-            color-scheme: dark;
-        }
+        html { color-scheme: dark; }
 
         body {
             margin: 0;
@@ -22,8 +18,7 @@
             font-family: -apple-system, BlinkMacSystemFont,
                 "Segoe UI", Helvetica, Arial, sans-serif;
             font-size: 16px;
-            font-weight: 400;
-            line-height: 1.65;
+            line-height: 1.7;
             display: flex;
             flex-direction: column;
             min-height: 100vh;
@@ -32,12 +27,10 @@
 
         .wrapper {
             width: 100%;
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
             padding: 0 30px;
         }
-
-        /* Header */
 
         header {
             border-top: 5px solid #606060;
@@ -48,30 +41,14 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            min-height: 60px;
+            min-height: 64px;
         }
 
         .site-title {
             color: #e5e5e5;
-            font-size: 26px;
+            font-size: 25px;
             font-weight: 300;
-            letter-spacing: -0.8px;
-        }
-
-        .nav-link {
-            color: #cccccc;
-            font-size: 15px;
-        }
-
-        /* Main content */
-
-        main {
-            flex: 1;
-            padding: 36px 0 40px;
-        }
-
-        p {
-            margin: 0 0 20px;
+            letter-spacing: -0.7px;
         }
 
         a {
@@ -79,47 +56,192 @@
             text-decoration: none;
         }
 
-        a:hover {
-            text-decoration: underline;
-        }
+        a:hover { text-decoration: underline; }
 
         a:focus-visible {
             outline: 2px solid #8ab4e8;
             outline-offset: 4px;
         }
 
-        /* Social links */
+        .nav-link { font-size: 15px; }
 
-        .social-links {
+        main {
+            flex: 1;
+            padding: 48px 0 55px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 180px;
+            gap: 38px;
+            align-items: center;
+            margin-bottom: 48px;
+        }
+
+        .eyebrow {
+            color: #a0a0a0;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #eeeeee;
+            font-size: clamp(30px, 5vw, 42px);
+            line-height: 1.2;
+            font-weight: 400;
+            letter-spacing: -1.2px;
+            margin: 0 0 12px;
+        }
+
+        .headline {
+            color: #b7cce3;
+            font-size: 17px;
+            line-height: 1.5;
+            margin: 0 0 20px;
+        }
+
+        .hero p { margin: 0 0 16px; }
+
+        .profile-photo {
+            width: 180px;
+            height: 210px;
+            object-fit: cover;
+            object-position: center;
+            border: 1px solid #393939;
+            border-radius: 4px;
+            background: #202020;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .action-link {
+            display: inline-block;
+            border: 1px solid #555555;
+            border-radius: 4px;
+            padding: 8px 14px;
+            color: #e0e0e0;
+            font-size: 14px;
+        }
+
+        .action-link.primary {
+            background: #d5d5d5;
+            color: #171717;
+            border-color: #d5d5d5;
+        }
+
+        .section {
+            border-top: 1px solid #303030;
+            padding: 32px 0;
+        }
+
+        h2 {
+            color: #e5e5e5;
+            font-size: 23px;
+            font-weight: 400;
+            letter-spacing: -0.4px;
+            margin: 0 0 16px;
+        }
+
+        h3 {
+            color: #dedede;
+            font-size: 18px;
+            font-weight: 400;
+            margin: 0 0 8px;
+        }
+
+        p { margin: 0 0 16px; }
+
+        .feature {
+            background: #191919;
+            border: 1px solid #383838;
+            border-left: 3px solid #8ab4e8;
+            padding: 22px 24px;
+            border-radius: 3px;
+        }
+
+        .feature-label {
+            color: #9cabbc;
+            font-size: 12px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .feature h3 { font-size: 21px; }
+
+        .equation {
+            overflow-x: auto;
+            background: #101010;
+            border: 1px solid #303030;
+            padding: 13px 16px;
+            margin: 18px 0;
+            color: #e1e1e1;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .feature-meta {
+            color: #a8a8a8;
+            font-size: 13px;
+        }
+
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px 28px;
+        }
+
+        .research-item {
+            border-left: 1px solid #555555;
+            padding-left: 14px;
+        }
+
+        .research-item p {
+            color: #aaaaaa;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .project-list {
             list-style: none;
             padding: 0;
-            margin: 28px 0 0;
+            margin: 0;
         }
 
-        .social-links li {
-            margin: 6px 0;
+        .project-list li {
+            padding: 13px 0;
+            border-bottom: 1px solid #292929;
         }
 
-        .social-icon {
-            width: 17px;
-            height: 17px;
-            fill: #999999;
-            vertical-align: -3px;
-            margin-right: 7px;
+        .project-list li:last-child { border-bottom: 0; }
+
+        .project-list span {
+            display: block;
+            color: #999999;
+            font-size: 13px;
         }
 
-        /* Footer */
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            list-style: none;
+            padding: 0;
+            margin: 20px 0 0;
+            font-size: 14px;
+        }
 
         footer {
             border-top: 1px solid #303030;
-            padding: 28px 0;
-        }
-
-        footer h2 {
-            font-size: 18px;
-            font-weight: 400;
-            margin: 0 0 12px;
-            color: #dedede;
+            padding: 25px 0;
         }
 
         .footer-content {
@@ -127,23 +249,28 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 12px;
-            font-size: 14px;
             color: #999999;
+            font-size: 14px;
         }
 
-        /* Mobile */
+        @media (max-width: 650px) {
+            .wrapper { padding: 0 22px; }
 
-        @media (max-width: 600px) {
-            .wrapper {
-                padding: 0 22px;
+            main { padding: 32px 0 40px; }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 22px;
             }
 
-            .site-title {
-                font-size: 23px;
+            .profile-photo {
+                width: 145px;
+                height: 165px;
+                grid-row: 1;
             }
 
-            main {
-                padding: 26px 0;
+            .research-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -151,111 +278,268 @@
 
 <body>
 
-    <header>
-        <nav class="wrapper" aria-label="Main navigation">
-            <a class="site-title" href="/">Sujay Rao</a>
-            <a class="nav-link" href="/projects/">Projects</a>
-        </nav>
-    </header>
+<header>
+    <nav class="wrapper" aria-label="Main navigation">
+        <a class="site-title" href="/">Sujay Rao</a>
+        <a class="nav-link" href="/projects/">Projects</a>
+    </nav>
+</header>
 
-    <main>
-        <div class="wrapper">
+<main>
+    <div class="wrapper">
 
-            <p>
-                Hello! I'm a Data Scientist with an MSc in Data Science
-                and an academic background in economics. I'm particularly
-                interested in mathematical modelling, Bayesian inference,
-                machine learning and their applications to complex economic
-                and financial systems.
+        <!-- INTRODUCTION -->
+
+        <section class="hero">
+            <div>
+                <div class="eyebrow">Data Science · Statistical Research</div>
+
+                <h1>Sujay Rao</h1>
+
+                <p class="headline">
+                    Data Scientist | Bayesian Modelling |
+                    Quantitative Research | Machine Learning
+                </p>
+
+                <p>
+                    I'm a Data Scientist with an MSc in Data Science
+                    and an academic background in economics. My work
+                    focuses on mathematical modelling, statistical
+                    inference and machine learning, particularly
+                    their applications to complex economic, financial
+                    and computational systems.
+                </p>
+
+                <div class="actions">
+                    <!-- Replace this path if your CV has a different filename. -->
+                    <a class="action-link primary"
+                       href="/assets/Sujay_Rao_CV.pdf"
+                       target="_blank" rel="noopener noreferrer">
+                        Download CV
+                    </a>
+
+                    <!-- Replace YOUR-LINKEDIN-USERNAME with your actual LinkedIn URL. -->
+                    <a class="action-link"
+                       href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME/"
+                       target="_blank" rel="noopener noreferrer">
+                        LinkedIn
+                    </a>
+
+                    <a class="action-link"
+                       href="https://github.com/hte-1313"
+                       target="_blank" rel="noopener noreferrer">
+                        GitHub
+                    </a>
+                </div>
+            </div>
+
+            <!-- Upload your headshot as assets/profile.jpg. -->
+            <img class="profile-photo"
+                 src="/assets/profile.jpg"
+                 alt="Professional portrait of Sujay Rao">
+        </section>
+
+
+        <!-- FLAGSHIP PROJECT -->
+
+        <section class="section">
+            <div class="feature">
+                <div class="feature-label">Flagship research project</div>
+
+                <h3>
+                    <a href="https://github.com/hte-1313/reverse-bayesian-imprinting-analysis"
+                       target="_blank" rel="noopener noreferrer">
+                        Reverse Bayesian Imprinting Analysis (RBIA)
+                    </a>
+                </h3>
+
+                <p>
+                    RBIA is an experimental scientific Python library
+                    for probabilistic historical reconstruction from
+                    incomplete present-day evidence. It investigates
+                    whether observable statistical patterns can be
+                    used to infer probabilities over explicitly defined
+                    candidate historical conditions.
+                </p>
+
+                <p>
+                    Its mathematical foundation is a Bayesian inverse
+                    problem. A forward model maps candidate historical
+                    hypotheses to expected present-day observations;
+                    a likelihood represents the discrepancy between
+                    those expectations and measured data; and prior
+                    probabilities are updated to obtain a posterior
+                    distribution over the candidate histories.
+                </p>
+
+                <div class="equation">
+                    P(H | X) = P(X | H) P(H) / P(X)
+                </div>
+
+                <p>
+                    The library also explores uncertainty quantification,
+                    posterior entropy, credible sets, prior sensitivity,
+                    predictive calibration and bootstrap evaluation.
+                    Potential applications include scientific problems
+                    where historical states are not directly observable
+                    but may have left measurable effects in current data.
+                </p>
+
+                <p class="feature-meta">
+                    Experimental research software. Inference is
+                    conditional on the specified hypotheses, forward
+                    model, observation assumptions and priors.
+                </p>
+
+                <a href="https://github.com/hte-1313/reverse-bayesian-imprinting-analysis"
+                   target="_blank" rel="noopener noreferrer">
+                    Explore RBIA on GitHub &#8599;
+                </a>
+            </div>
+        </section>
+
+
+        <!-- RESEARCH INTERESTS -->
+
+        <section class="section">
+            <h2>Research Interests</h2>
+
+            <div class="research-grid">
+                <div class="research-item">
+                    <h3>Bayesian Inference</h3>
+                    <p>
+                        Bayesian inverse problems, probabilistic
+                        reconstruction, uncertainty quantification
+                        and model evaluation.
+                    </p>
+                </div>
+
+                <div class="research-item">
+                    <h3>Quantitative Finance</h3>
+                    <p>
+                        Asset pricing, factor models, financial
+                        forecasting and empirical market analysis.
+                    </p>
+                </div>
+
+                <div class="research-item">
+                    <h3>Game Theory & Economics</h3>
+                    <p>
+                        Strategic interactions, decision modelling,
+                        economic systems and institutional behaviour.
+                    </p>
+                </div>
+
+                <div class="research-item">
+                    <h3>Statistical & Machine Learning</h3>
+                    <p>
+                        Time-series modelling, statistical learning,
+                        econometrics and computational methods.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SELECTED WORK -->
+
+        <section class="section">
+            <h2>Selected Projects</h2>
+
+            <ul class="project-list">
+                <li>
+                    <a href="https://github.com/hte-1313/sentinel"
+                       target="_blank" rel="noopener noreferrer">
+                        Sentinel — Distributed Predictive Infrastructure Analytics
+                    </a>
+                    <span>Kafka · Apache Flink · Distributed Systems</span>
+                </li>
+
+                <li>
+                    <a href="https://github.com/hte-1313/st498_CAPSTONE"
+                       target="_blank" rel="noopener noreferrer">
+                        Multimodal ETF Factor Modelling
+                    </a>
+                    <span>Computer Vision · CLIP · Quantitative Finance</span>
+                </li>
+
+                <li>
+                    <a href="https://github.com/hte-1313/fii-dii-market-ml"
+                       target="_blank" rel="noopener noreferrer">
+                        Bayesian Market Risk Modelling
+                    </a>
+                    <span>Bayesian Machine Learning · Game Theory</span>
+                </li>
+
+                <li>
+                    <a href="https://github.com/hte-1313/multiasset-decision-discipline-pipeline"
+                       target="_blank" rel="noopener noreferrer">
+                        Multi-Asset Decision Pipeline
+                    </a>
+                    <span>Apache Spark · Financial Machine Learning</span>
+                </li>
+
+                <li>
+                    <a href="https://github.com/hte-1313/karnataka-spice-price-forecasting"
+                       target="_blank" rel="noopener noreferrer">
+                        Commodity Price Forecasting
+                    </a>
+                    <span>Econometrics · Time Series · Forecasting</span>
+                </li>
+            </ul>
+
+            <p style="margin-top:20px;">
+                <a href="/projects/">View all projects &#8594;</a>
             </p>
+        </section>
+
+
+        <!-- CONTACT -->
+
+        <section class="section">
+            <h2>Contact</h2>
 
             <p>
-                I developed
-                <a href="https://github.com/hte-1313/reverse-bayesian-imprinting-analysis">Reverse Bayesian Imprinting Analysis (RBIA)</a>,
-                an open-source scientific Python library exploring how
-                historical conditions can be probabilistically reconstructed
-                from present-day observations through Bayesian inverse
-                modelling and uncertainty quantification.
-            </p>
-
-            <p>
-                My research also includes
-                <a href="https://github.com/hte-1313/st498_CAPSTONE">multimodal ETF factor modelling</a>,
-                investigating whether computer vision can extract meaningful
-                financial signals beyond those captured by conventional asset
-                pricing models. My other projects span game-theoretic
-                modelling, probabilistic risk forecasting, distributed
-                machine learning and econometric analysis.
-            </p>
-            
-            <p>
-                I'm also developing
-                <a href="https://github.com/hte-1313/sentinel"
-                   target="_blank" rel="noopener noreferrer">Sentinel</a>,
-                a distributed data platform combining Kafka-based telemetry
-                ingestion, Apache Flink stream processing and statistical
-                forecasting to investigate predictive resource allocation
-                in distributed infrastructure.
-            </p>
-
-            
-            <p>
-                Much of my work is driven by an interest in bringing
-                mathematical and statistical theory into practical
-                computational applications.
+                I'm interested in research, data science and
+                quantitative modelling opportunities.
             </p>
 
             <ul class="social-links">
                 <li>
-                    <a href="https://github.com/hte-1313">
-                        <svg class="social-icon"
-                             viewBox="0 0 24 24"
-                             aria-hidden="true">
-                            <path d="M12 0C5.37 0 0 5.37 0 12
-                            c0 5.3 3.44 9.8 8.21 11.39
-                            .6.11.82-.26.82-.58
-                            v-2.23c-3.34.73-4.04-1.42-4.04-1.42
-                            -.55-1.39-1.33-1.76-1.33-1.76
-                            -1.09-.74.08-.73.08-.73
-                            1.2.08 1.83 1.23 1.83 1.23
-                            1.07 1.83 2.81 1.3 3.49.99
-                            .11-.77.42-1.3.76-1.6
-                            -2.67-.3-5.47-1.33-5.47-5.93
-                            0-1.31.47-2.38 1.23-3.22
-                            -.12-.3-.53-1.52.12-3.17
-                            0 0 1.01-.32 3.3 1.23
-                            .96-.27 1.98-.4 3-.4
-                            1.02 0 2.04.13 3 .4
-                            2.29-1.55 3.3-1.23 3.3-1.23
-                            .65 1.65.24 2.87.12 3.17
-                            .76.84 1.23 1.91 1.23 3.22
-                            0 4.61-2.81 5.63-5.49 5.93
-                            .43.37.82 1.1.82 2.22
-                            v3.29c0 .32.22.7.83.58
-                            C20.57 21.8 24 17.3 24 12
-                            24 5.37 18.63 0 12 0z"/>
-                        </svg>
-                        hte-1313
+                    <a href="mailto:sujay.rao.work@gmail.com">
+                        Email
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://github.com/hte-1313"
+                       target="_blank" rel="noopener noreferrer">
+                        GitHub
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME/"
+                       target="_blank" rel="noopener noreferrer">
+                        LinkedIn
                     </a>
                 </li>
             </ul>
+        </section>
 
+    </div>
+</main>
+
+<footer>
+    <div class="wrapper">
+        <div class="footer-content">
+            <a href="mailto:sujay.rao.work@gmail.com">
+                sujay.rao.work@gmail.com
+            </a>
+            <span>Hosted on GitHub Pages</span>
         </div>
-    </main>
-
-    <footer>
-        <div class="wrapper">
-            <h2>Contact</h2>
-
-            <div class="footer-content">
-                <a href="mailto:sujay.rao.work@gmail.com">
-                    sujay.rao.work@gmail.com
-                </a>
-
-                <span>Hosted on GitHub Pages</span>
-            </div>
-        </div>
-    </footer>
+    </div>
+</footer>
 
 </body>
 </html>
