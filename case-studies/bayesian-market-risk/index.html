@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bayesian Market Risk: a case study exploring uncertainty, probabilistic reasoning, and financial risk modelling.">
+  <title>Bayesian Market Risk | Case Study</title>
+
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    :root {
+      --background: #0b1220;
+      --surface: #111c2e;
+      --surface-light: #17243a;
+      --text: #e7edf7;
+      --muted: #a6b4c8;
+      --accent: #8fc5ff;
+      --border: rgba(170, 195, 225, 0.17);
+      --max-width: 900px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      line-height: 1.75;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 22px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .back-link {
+      font-size: 0.92rem;
+    }
+
+    main {
+      padding: 76px 0 90px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 12px 0 18px;
+      font-size: clamp(2.3rem, 6vw, 4rem);
+      line-height: 1.12;
+      letter-spacing: -0.045em;
+    }
+
+    .lead {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .meta span {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .section {
+      margin-top: 58px;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    .panel {
+      margin-top: 22px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .equation {
+      overflow-x: auto;
+      padding: 16px 0;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .resource-list {
+      padding-left: 20px;
+    }
+
+    .resource-list li {
+      margin-bottom: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding-top: 52px;
+      }
+
+      .container {
+        width: min(100% - 32px, var(--max-width));
+      }
+
+      .panel {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="/">Sujay Rao</a>
+      <a class="back-link" href="/#case-studies">← Back to case studies</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Project Case Study</div>
+    <h1>Bayesian Market Risk</h1>
+
+    <p class="lead">
+      Financial markets are shaped by uncertainty. This project explores how
+      Bayesian reasoning can provide a structured way to update risk
+      assessments as new information becomes available.
+    </p>
+
+    <div class="meta">
+      <span>Bayesian inference</span>
+      <span>Financial risk</span>
+      <span>Probabilistic modelling</span>
+    </div>
+
+    <section class="section" id="problem">
+      <h2>1. The Problem</h2>
+      <p>
+        Market risk is difficult to assess because financial conditions are
+        constantly changing. Historical observations can provide useful
+        information, but they cannot guarantee that future market behaviour
+        will follow the same patterns.
+      </p>
+      <p>
+        A risk model therefore needs to account not only for observed data,
+        but also for uncertainty about the assumptions used to interpret
+        that data. The central problem is how to revise a risk assessment
+        when new evidence arrives without treating earlier assumptions as
+        permanently fixed.
+      </p>
+    </section>
+
+    <section class="section" id="motivation">
+      <h2>2. Motivation</h2>
+      <p>
+        Bayesian inference offers a natural framework for this problem.
+        Rather than treating an estimate as an isolated result, it provides
+        a way to combine prior beliefs with observed evidence and obtain an
+        updated assessment.
+      </p>
+      <p>
+        The motivation behind this project is to explore whether this
+        approach can make market-risk reasoning more transparent. It also
+        provides a framework in which uncertainty itself becomes part of
+        the analysis rather than something hidden behind a single estimate.
+      </p>
+    </section>
+
+    <section class="section" id="methodology">
+      <h2>3. Methodology</h2>
+      <p>
+        The central idea is Bayes' theorem. It describes how an initial
+        probability assessment can be updated after observing new evidence.
+      </p>
+
+      <div class="panel">
+        <div class="equation">
+          \[
+            P(\theta \mid D)
+            =
+            \frac{P(D \mid \theta)P(\theta)}{P(D)}
+          \]
+        </div>
+        <p class="note">
+          Here, \(P(\theta)\) represents the prior belief, \(P(D \mid
+          \theta)\) the likelihood of the observed data, and
+          \(P(\theta \mid D)\) the updated posterior belief.
+        </p>
+      </div>
+
+      <p>
+        In a market-risk setting, the unknown parameter or model state
+        represents a quantity relevant to the risk assessment. The prior
+        captures information available before the latest observations,
+        while the likelihood describes how compatible those observations
+        are with a proposed model.
+      </p>
+      <p>
+        The posterior distribution then provides the updated basis for
+        reasoning about the parameter and its uncertainty. The particular
+        choice of likelihood, prior, and risk measure should be determined
+        by the data and the precise objective of the model.
+      </p>
+    </section>
+
+    <section class="section" id="architecture">
+      <h2>4. Model Architecture</h2>
+      <p>
+        The conceptual workflow can be understood as a sequence of connected
+        stages. Market observations provide the evidence, a probabilistic
+        model describes how that evidence is generated, and Bayesian
+        updating combines the model with prior information.
+      </p>
+
+      <div class="panel">
+        <p><strong>Input:</strong> Market observations and relevant assumptions.</p>
+        <p><strong>Prior:</strong> Initial probabilistic representation of uncertainty.</p>
+        <p><strong>Likelihood:</strong> A model connecting possible market states to observed data.</p>
+        <p><strong>Posterior:</strong> Updated probability distribution after incorporating evidence.</p>
+        <p><strong>Risk interpretation:</strong> A basis for evaluating uncertainty and potential exposure.</p>
+      </div>
+
+      <p class="note">
+        This describes the modelling framework conceptually; it does not
+        imply a particular production implementation or data pipeline.
+      </p>
+    </section>
+
+    <section class="section" id="results">
+      <h2>5. Results and Interpretation</h2>
+      <p>
+        The principal outcome of the framework is a way of representing
+        uncertainty through an updated probability distribution rather
+        than relying exclusively on a single point estimate.
+      </p>
+      <p>
+        This makes it possible to distinguish between the central estimate
+        and the uncertainty surrounding it. It also makes the role of prior
+        assumptions explicit, allowing the analyst to examine how those
+        assumptions influence the resulting assessment.
+      </p>
+      <p class="note">
+        Quantitative performance claims, empirical findings, and numerical
+        results should be added here once the project's actual experiments
+        and validation outputs are available.
+      </p>
+    </section>
+
+    <section class="section" id="limitations">
+      <h2>6. Limitations</h2>
+      <p>
+        Bayesian updating does not remove the uncertainty inherent in
+        financial markets. Its conclusions depend on the suitability of the
+        likelihood, the prior assumptions, and the quality of the available
+        data.
+      </p>
+      <p>
+        A model can also be mathematically coherent while still failing to
+        capture important market dynamics. Structural changes, extreme
+        events, data limitations, and incorrect assumptions can all affect
+        the reliability of its conclusions.
+      </p>
+      <p>
+        For that reason, a Bayesian risk framework should be assessed
+        through appropriate diagnostics, sensitivity analysis, and
+        out-of-sample validation before being used to support consequential
+        decisions.
+      </p>
+    </section>
+
+    <section class="section" id="resources">
+      <h2>7. Resources and References</h2>
+      <p>
+        The following references provide foundations for Bayesian
+        statistical reasoning and its application to probabilistic modelling.
+      </p>
+
+      <ul class="resource-list">
+        <li>
+          <a href="https://www.stat.columbia.edu/~gelman/book/"
+             target="_blank" rel="noopener noreferrer">
+            Gelman et al. — Bayesian Data Analysis
+          </a>
+        </li>
+        <li>
+          <a href="https://www.cambridge.org/core/books/bayesian-theory/5C9B7B7D3A8D8C8F6B0D8C5B5E0D7B6D"
+             target="_blank" rel="noopener noreferrer">
+            Bernardo and Smith — Bayesian Theory
+          </a>
+        </li>
+        <li>
+          <a href="https://www.bis.org/"
+             target="_blank" rel="noopener noreferrer">
+            Bank for International Settlements — Financial stability and risk research
+          </a>
+        </li>
+      </ul>
+
+      <p class="note">
+        These are background references, not evidence that a particular
+        empirical result has been obtained in this project.
+      </p>
+    </section>
+
+    <section class="section">
+      <a href="/market-risk-demo/">Explore the interactive market risk demo →</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Sujay Rao. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>
