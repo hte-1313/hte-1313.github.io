@@ -313,6 +313,100 @@
             line-height: 1.5;
         }
 
+        /* INTERACTIVE DEMONSTRATIONS */
+
+        .interactive-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .interactive-panel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+
+            padding: 28px 30px;
+
+            border: 1px solid #343e49;
+            border-radius: 5px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #1b222b 0%,
+                    #171c22 75%
+                );
+        }
+
+        .interactive-copy {
+            max-width: 590px;
+        }
+
+        .interactive-label {
+            margin-bottom: 10px;
+
+            color: #a9c2dd;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.9px;
+            text-transform: uppercase;
+        }
+
+        .interactive-panel h3 {
+            margin-bottom: 10px;
+            color: var(--text-bright);
+            font-size: 20px;
+            letter-spacing: -0.3px;
+        }
+
+        .interactive-panel p {
+            margin: 0;
+            color: #b7c0cb;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .interactive-button {
+            min-width: 135px;
+            min-height: 43px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            flex-shrink: 0;
+
+            padding: 10px 20px;
+
+            border: 1px solid #c1d4e8;
+            border-radius: 5px;
+
+            background: #c1d4e8;
+            color: #151b22;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .interactive-button:hover {
+            transform: translateY(-2px);
+            border-color: #e1ebf5;
+            background: #e1ebf5;
+            color: #111418;
+        }
+
+        .interactive-button span {
+            font-size: 16px;
+            line-height: 1;
+        }
+
         /* RBIA FEATURE */
 
         .feature {
@@ -450,95 +544,6 @@
 
         .feature-link:hover {
             color: #ffffff;
-        }
-
-        /* INTERACTIVE SECTION */
-
-        .interactive-panel {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 30px;
-
-            padding: 28px 30px;
-
-            border: 1px solid #343e49;
-            border-radius: 5px;
-
-            background:
-                linear-gradient(
-                    145deg,
-                    #1b222b 0%,
-                    #171c22 75%
-                );
-        }
-
-        .interactive-copy {
-            max-width: 590px;
-        }
-
-        .interactive-label {
-            margin-bottom: 10px;
-
-            color: #a9c2dd;
-            font-size: 10px;
-            font-weight: 600;
-            letter-spacing: 1.9px;
-            text-transform: uppercase;
-        }
-
-        .interactive-panel h3 {
-            margin-bottom: 10px;
-            color: var(--text-bright);
-            font-size: 20px;
-            letter-spacing: -0.3px;
-        }
-
-        .interactive-panel p {
-            margin: 0;
-            color: #b7c0cb;
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        .interactive-button {
-            min-width: 120px;
-            min-height: 43px;
-
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-
-            flex-shrink: 0;
-
-            padding: 10px 20px;
-
-            border: 1px solid #c1d4e8;
-            border-radius: 5px;
-
-            background: #c1d4e8;
-            color: #151b22;
-
-            font-size: 13px;
-            font-weight: 600;
-
-            transition:
-                background 0.2s ease,
-                border-color 0.2s ease,
-                transform 0.2s ease;
-        }
-
-        .interactive-button:hover {
-            transform: translateY(-2px);
-            border-color: #e1ebf5;
-            background: #e1ebf5;
-            color: #111418;
-        }
-
-        .interactive-button span {
-            font-size: 16px;
-            line-height: 1;
         }
 
         /* RESEARCH INTERESTS */
@@ -916,6 +921,93 @@
         </section>
 
 
+        <!-- INTERACTIVE DEMONSTRATIONS -->
+
+        <section class="section" id="interactive" aria-labelledby="interactive-title">
+
+            <div class="section-heading">
+
+                <h2 id="interactive-title">Interactive</h2>
+
+                <p class="section-intro">
+                    Explore two interactive projects in Bayesian
+                    modelling and quantitative finance.
+                </p>
+
+            </div>
+
+            <div class="interactive-list">
+
+                <!-- MARKET RISK INTERACTIVE -->
+
+                <div class="interactive-panel">
+
+                    <div class="interactive-copy">
+
+                        <div class="interactive-label">
+                            Quantitative Finance
+                        </div>
+
+                        <h3>Bayesian Market Risk</h3>
+
+                        <p>
+                            Explore how market conditions affect
+                            financial risk. Adjust volatility,
+                            correlations and market scenarios to
+                            examine regime probabilities and
+                            portfolio risk measures.
+                        </p>
+
+                    </div>
+
+                    <a class="interactive-button"
+                       href="/market-risk-demo/"
+                       aria-label="Open the Bayesian Market Risk interactive demonstration">
+
+                        Market Risk <span aria-hidden="true">→</span>
+
+                    </a>
+
+                </div>
+
+
+                <!-- RBIA INTERACTIVE -->
+
+                <div class="interactive-panel">
+
+                    <div class="interactive-copy">
+
+                        <div class="interactive-label">
+                            Bayesian Inference
+                        </div>
+
+                        <h3>Bayesian Reconstruction</h3>
+
+                        <p>
+                            Experiment with competing hypotheses,
+                            adjust prior probabilities and introduce
+                            observations. See how Bayesian updating
+                            changes the posterior probabilities and
+                            the uncertainty around alternative explanations.
+                        </p>
+
+                    </div>
+
+                    <a class="interactive-button"
+                       href="/rbia-demo/"
+                       aria-label="Open the RBIA interactive demonstration">
+
+                        RBIA <span aria-hidden="true">→</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
         <!-- FLAGSHIP PROJECT: RBIA -->
 
         <section class="section" id="rbia" aria-labelledby="rbia-title">
@@ -1150,55 +1242,6 @@
         </section>
 
 
-        <!-- INTERACTIVE -->
-
-        <section class="section" id="interactive" aria-labelledby="interactive-title">
-
-            <div class="section-heading">
-
-                <h2 id="interactive-title">Interactive</h2>
-
-                <p class="section-intro">
-                    Explore an interactive demonstration of Bayesian
-                    inference and the practical application of
-                    probabilistic modelling.
-                </p>
-
-            </div>
-
-            <div class="interactive-panel">
-
-                <div class="interactive-copy">
-
-                    <div class="interactive-label">
-                        Interactive research demonstration
-                    </div>
-
-                    <h3>Explore Bayesian Reconstruction</h3>
-
-                    <p>
-                        Experiment with competing hypotheses, adjust
-                        prior probabilities and introduce observations.
-                        Examine how Bayesian updating changes the
-                        posterior distribution and the uncertainty
-                        associated with alternative explanations.
-                    </p>
-
-                </div>
-
-                <a class="interactive-button"
-                   href="/rbia-demo/"
-                   aria-label="Open the RBIA interactive demonstration">
-
-                    RBIA <span aria-hidden="true">→</span>
-
-                </a>
-
-            </div>
-
-        </section>
-
-
         <!-- RESEARCH INTERESTS -->
 
         <section class="section" aria-labelledby="research-title">
@@ -1288,13 +1331,14 @@
                     <a href="https://github.com/hte-1313/sentinel"
                        target="_blank"
                        rel="noopener noreferrer">
-                        Sentinel — Distributed Predictive Infrastructure Analytics
+                        Sentinel — Distributed Infrastructure Analytics
                     </a>
 
                     <span>
-                        An evolving distributed-systems project exploring
-                        telemetry ingestion, stream processing and
-                        uncertainty-aware infrastructure analytics.
+                        An evolving distributed-systems project focused
+                        on telemetry ingestion and stream processing,
+                        with uncertainty-aware infrastructure analytics
+                        as a research direction.
                         Kafka · Apache Flink · Python · Java
                     </span>
 
@@ -1326,9 +1370,10 @@
                     </a>
 
                     <span>
-                        A regime-aware approach to downside risk modelling
-                        using market-flow interactions and hierarchical
-                        Bayesian methods.
+                        An empirical study of market regimes and downside
+                        risk, using market-flow variables and Bayesian
+                        statistical methods to examine conditional
+                        relationships.
                         HMMs · PyMC · Bayesian Regression
                     </span>
 
@@ -1343,7 +1388,7 @@
                     </a>
 
                     <span>
-                        A distributed machine-learning pipeline for
+                        An exploratory machine-learning pipeline for
                         multi-asset analysis, feature engineering and
                         walk-forward evaluation.
                         Apache Spark · Financial Machine Learning
@@ -1361,8 +1406,9 @@
 
                     <span>
                         District-level forecasting of Karnataka
-                        agricultural commodity prices, with an emphasis
-                        on predictive uncertainty and decision support.
+                        agricultural commodity prices, including
+                        an evaluation of predictive uncertainty
+                        and conformal interval calibration.
                         Econometrics · Time Series · Conformal Prediction
                     </span>
 
