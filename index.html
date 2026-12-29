@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -71,10 +72,7 @@
         }
 
         .hero {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) 180px;
-            gap: 38px;
-            align-items: center;
+            display: block;
             margin-bottom: 48px;
         }
 
@@ -104,16 +102,6 @@
 
         .hero p { margin: 0 0 16px; }
 
-        .profile-photo {
-            width: 180px;
-            height: 210px;
-            object-fit: cover;
-            object-position: center;
-            border: 1px solid #393939;
-            border-radius: 4px;
-            background: #202020;
-        }
-
         .actions {
             display: flex;
             flex-wrap: wrap;
@@ -128,12 +116,6 @@
             padding: 8px 14px;
             color: #e0e0e0;
             font-size: 14px;
-        }
-
-        .action-link.primary {
-            background: #d5d5d5;
-            color: #171717;
-            border-color: #d5d5d5;
         }
 
         .section {
@@ -258,17 +240,6 @@
 
             main { padding: 32px 0 40px; }
 
-            .hero {
-                grid-template-columns: 1fr;
-                gap: 22px;
-            }
-
-            .profile-photo {
-                width: 145px;
-                height: 165px;
-                grid-row: 1;
-            }
-
             .research-grid {
                 grid-template-columns: 1fr;
             }
@@ -291,52 +262,31 @@
         <!-- INTRODUCTION -->
 
         <section class="hero">
-            <div>
-                <div class="eyebrow">Data Science · Statistical Research</div>
+            <div class="eyebrow">Data Science · Statistical Research</div>
 
-                <h1>Sujay Rao</h1>
+            <h1>Sujay Rao</h1>
 
-                <p class="headline">
-                    Data Scientist | Bayesian Modelling |
-                    Quantitative Research | Machine Learning
-                </p>
+            <p class="headline">
+                Data Scientist | Bayesian Modelling |
+                Quantitative Research | Machine Learning
+            </p>
 
-                <p>
-                    I'm a Data Scientist with an MSc in Data Science
-                    and an academic background in economics. My work
-                    focuses on mathematical modelling, statistical
-                    inference and machine learning, particularly
-                    their applications to complex economic, financial
-                    and computational systems.
-                </p>
+            <p>
+                I'm a Data Scientist with an MSc in Data Science
+                and an academic background in economics. My work
+                focuses on mathematical modelling, statistical
+                inference and machine learning, particularly
+                their applications to complex economic, financial
+                and computational systems.
+            </p>
 
-                <div class="actions">
-                    <!-- Replace this path if your CV has a different filename. -->
-                    <a class="action-link primary"
-                       href="/assets/Sujay_Rao_CV.pdf"
-                       target="_blank" rel="noopener noreferrer">
-                        Download CV
-                    </a>
-
-                    <!-- Replace YOUR-LINKEDIN-USERNAME with your actual LinkedIn URL. -->
-                    <a class="action-link"
-                       href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME/"
-                       target="_blank" rel="noopener noreferrer">
-                        LinkedIn
-                    </a>
-
-                    <a class="action-link"
-                       href="https://github.com/hte-1313"
-                       target="_blank" rel="noopener noreferrer">
-                        GitHub
-                    </a>
-                </div>
+            <div class="actions">
+                <a class="action-link"
+                   href="https://github.com/hte-1313"
+                   target="_blank" rel="noopener noreferrer">
+                    GitHub
+                </a>
             </div>
-
-            <!-- Upload your headshot as assets/profile.jpg. -->
-            <img class="profile-photo"
-                 src="/assets/profile.jpg"
-                 alt="Professional portrait of Sujay Rao">
         </section>
 
 
@@ -515,13 +465,6 @@
                     <a href="https://github.com/hte-1313"
                        target="_blank" rel="noopener noreferrer">
                         GitHub
-                    </a>
-                </li>
-
-                <li>
-                    <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME/"
-                       target="_blank" rel="noopener noreferrer">
-                        LinkedIn
                     </a>
                 </li>
             </ul>
