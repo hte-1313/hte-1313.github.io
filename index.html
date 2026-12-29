@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -6,6 +7,11 @@
 
     <meta name="description" content="Sujay Rao — Data Scientist working across Bayesian inference, quantitative research, machine learning and statistical computing.">
     <meta name="theme-color" content="#111418">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sujay Rao | Data Science & Quantitative Research">
+    <meta property="og:description" content="Research and projects in Bayesian inference, quantitative modelling, machine learning and statistical computing.">
+    <meta property="og:url" content="https://hte-1313.github.io/">
 
     <title>Sujay Rao | Data Science & Quantitative Research</title>
 
@@ -142,6 +148,12 @@
             font-size: 21px;
             font-weight: 500;
             letter-spacing: -0.7px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 23px;
         }
 
         .nav-link {
@@ -419,12 +431,17 @@
             font-size: 13px !important;
         }
 
+        .feature-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin-top: 8px;
+        }
+
         .feature-link {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-
-            margin-top: 6px;
 
             color: #b8d1ec;
             font-size: 13.5px;
@@ -770,6 +787,14 @@
                 padding: 8px 10px;
                 font-size: 12px;
             }
+
+            .site-title {
+                font-size: 19px;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -795,9 +820,12 @@
 <header>
     <nav class="wrapper" aria-label="Main navigation">
         <a class="site-title" href="/">Sujay Rao</a>
-        <a class="nav-link" href="/projects/">
-            Projects <span aria-hidden="true">↗</span>
-        </a>
+
+        <div class="nav-links">
+            <a class="nav-link" href="/projects/">
+                Projects <span aria-hidden="true">↗</span>
+            </a>
+        </div>
     </nav>
 </header>
 
@@ -820,12 +848,13 @@
             </p>
 
             <div class="hero-copy">
+
                 <p>
                     I'm a Data Scientist with an MSc in Data Science
-                    and an academic background in economics. I'm
-                    interested in how mathematical and statistical
-                    methods can help explain complex systems, particularly
-                    in economics, finance and computational research.
+                    and an academic background in economics. My interests
+                    lie in applying mathematical and statistical methods
+                    to understand complex systems, particularly across
+                    economics, finance and computational research.
                 </p>
 
                 <p>
@@ -837,11 +866,13 @@
                 </p>
 
                 <p>
-                    My projects range from developing an open-source
-                    framework for Bayesian inverse problems to exploring
-                    visual representations of financial markets and
-                    building data pipelines for distributed systems.
+                    My projects range from developing an experimental
+                    open-source framework for Bayesian inverse problems
+                    to investigating visual representations of financial
+                    markets and building data-intensive systems for
+                    distributed computing.
                 </p>
+
             </div>
 
             <div class="actions">
@@ -906,19 +937,19 @@
                 <p>
                     Reverse Bayesian Imprinting Analysis (RBIA) is an
                     experimental open-source Python library exploring
-                    how historical conditions might be inferred from
-                    present-day observations. The central idea is to
-                    approach historical reconstruction as a Bayesian
-                    inverse problem: instead of asking what observations
-                    a known set of conditions would produce, we start
-                    with the observations and assess which underlying
-                    conditions are most plausible.
+                    how underlying historical conditions might be
+                    assessed from present-day observations. It approaches
+                    historical reconstruction as a Bayesian inverse
+                    problem: rather than predicting observations from
+                    a known set of conditions, it starts with observed
+                    evidence and evaluates the relative plausibility
+                    of competing explanations.
                 </p>
 
                 <p>
-                    The framework brings together three stages:
-                    modelling how evidence arises, updating the
-                    plausibility of competing explanations, and
+                    The framework brings together three connected
+                    stages: specifying how evidence arises, updating
+                    the plausibility of competing hypotheses, and
                     quantifying the uncertainty that remains.
                 </p>
 
@@ -928,10 +959,9 @@
 
                 <p>
                     The process begins with a collection of candidate
-                    historical hypotheses. Each represents a possible
-                    underlying condition. A forward model describes
-                    how a particular hypothesis could give rise to
-                    the observations available today.
+                    hypotheses. Each represents a possible underlying
+                    condition. A forward model describes the expected
+                    observations under a particular hypothesis.
                 </p>
 
                 <div class="equation">
@@ -948,12 +978,13 @@
                     Here, \(H_i\) denotes a candidate hypothesis,
                     \(f\) is the forward model, and
                     \(\boldsymbol{\theta}\) represents its parameters.
-                    The term \(\boldsymbol{\varepsilon}\) accounts for
-                    observational noise and model discrepancy, while
-                    \(\mathbf{X}\) denotes the evidence being analysed.
-                    Together, these elements describe the assumed
-                    relationship between a possible past and its
-                    observable consequences.
+                    The error term \(\boldsymbol{\varepsilon}\) captures
+                    observational noise and, where appropriately
+                    specified, model discrepancy. The vector
+                    \(\mathbf{X}\) represents the observed evidence.
+                    Together, these components define the assumed
+                    relationship between a possible underlying
+                    condition and its observable consequences.
                 </p>
 
                 <h4>
@@ -961,10 +992,11 @@
                 </h4>
 
                 <p>
-                    With an observation model in place, Bayesian
-                    inference provides a way to compare competing
-                    hypotheses. The likelihood expresses how compatible
-                    the observed data are with a particular explanation:
+                    Once an observation model has been specified,
+                    Bayesian inference provides a formal mechanism
+                    for comparing competing hypotheses. The likelihood
+                    measures how compatible the observed evidence
+                    is with a particular explanation:
                 </p>
 
                 <div class="equation">
@@ -976,9 +1008,9 @@
                 </div>
 
                 <p>
-                    The likelihood is then combined with the prior
-                    probability assigned to each hypothesis to obtain
-                    its posterior probability:
+                    The likelihood is combined with the prior
+                    probability assigned to each hypothesis to
+                    obtain its posterior probability:
                 </p>
 
                 <div class="equation">
@@ -986,7 +1018,7 @@
                     P(H_i\mid\mathbf{X})
                     =
                     \frac{
-                    P(\mathbf{X}\mid H_i)\,P(H_i)
+                    P(\mathbf{X}\mid H_i)P(H_i)
                     }{
                     P(\mathbf{X})
                     }
@@ -995,8 +1027,8 @@
 
                 <p>
                     For a finite collection of mutually exclusive
-                    and exhaustive hypotheses, the marginal likelihood
-                    in the denominator is:
+                    and exhaustive hypotheses, the marginal
+                    likelihood is:
                 </p>
 
                 <div class="equation">
@@ -1004,17 +1036,18 @@
                     P(\mathbf{X})
                     =
                     \sum_{j=1}^{K}
-                    P(\mathbf{X}\mid H_j)\,P(H_j)
+                    P(\mathbf{X}\mid H_j)P(H_j)
                     \]
                 </div>
 
                 <p>
-                    This update balances prior assumptions with the
-                    evidence supplied by the observations. A hypothesis
-                    may initially appear plausible, but its posterior
-                    probability will depend on how well it accounts
-                    for the data relative to the alternatives. The
-                    result is a distribution over possible explanations,
+                    This update balances prior assumptions with
+                    the information supplied by the observations.
+                    A hypothesis may initially appear plausible,
+                    but its posterior probability depends on how
+                    well it accounts for the evidence relative
+                    to the alternatives. The result is a probability
+                    distribution over the specified hypotheses,
                     rather than a single reconstruction presented
                     with unwarranted certainty.
                 </p>
@@ -1024,11 +1057,12 @@
                 </h4>
 
                 <p>
-                    The posterior distribution also provides a way
-                    to assess how much uncertainty remains after
-                    observing the evidence. One summary is Shannon
-                    entropy, which measures how dispersed probability
-                    is across the candidate hypotheses:
+                    The posterior distribution also provides a
+                    way to assess how much uncertainty remains
+                    after observing the evidence. One useful
+                    summary is Shannon entropy, which measures
+                    how dispersed probability is across the
+                    candidate hypotheses:
                 </p>
 
                 <div class="equation">
@@ -1042,51 +1076,75 @@
                 </div>
 
                 <p>
-                    Lower entropy indicates that posterior probability
-                    is concentrated around fewer hypotheses. Higher
-                    entropy indicates that probability is spread more
-                    evenly across the alternatives. Neither outcome
-                    should be interpreted in isolation: the result
-                    depends on the candidate hypotheses, the model
-                    assumptions and the information contained in
-                    the observations.
+                    Lower entropy indicates that posterior
+                    probability is concentrated around fewer
+                    hypotheses. Higher entropy indicates that
+                    probability is distributed more evenly
+                    across the alternatives. Entropy is measured
+                    in nats when the natural logarithm is used.
                 </p>
 
                 <p>
-                    This matters because a useful reconstruction
-                    should communicate not only which explanation
-                    is most plausible, but also how much confidence
-                    the available evidence warrants.
+                    These results must be interpreted in the
+                    context of the candidate hypotheses, model
+                    assumptions and information contained in
+                    the observations. A concentrated posterior
+                    does not, by itself, establish that the
+                    underlying explanation is correct.
+                </p>
+
+                <p>
+                    This distinction is important: a useful
+                    probabilistic reconstruction should communicate
+                    not only which explanation is most plausible
+                    under the model, but also the assumptions
+                    and uncertainty underlying that conclusion.
                 </p>
 
                 <div class="feature-meta">
+
                     <strong>Areas of investigation</strong>
 
                     <ul>
                         <li>Bayesian inverse modelling and probabilistic reconstruction.</li>
                         <li>Posterior uncertainty and credible hypothesis sets.</li>
                         <li>Sensitivity to prior assumptions and model specification.</li>
-                        <li>Predictive calibration and empirical evaluation.</li>
+                        <li>Numerical stability, verification and empirical evaluation.</li>
                     </ul>
+
                 </div>
 
                 <p class="scope-note">
                     RBIA is an experimental scientific software project.
-                    Its inferences are conditional on the candidate
-                    hypotheses, forward model, likelihood specification,
-                    observational assumptions and prior distributions.
-                    It is a framework for exploring probabilistic
-                    reconstruction, not a claim that historical
-                    conditions can always be uniquely recovered
-                    from present-day observations.
+                    Its inferences are conditional on the specified
+                    candidate hypotheses, forward model, likelihood
+                    specification, observational assumptions and
+                    prior distributions. The current implementation
+                    operates over a finite hypothesis space with
+                    specified observation models. It does not
+                    automatically discover unknown historical events,
+                    establish causality or guarantee that historical
+                    conditions can be uniquely recovered from
+                    present-day observations.
                 </p>
 
-                <a class="feature-link"
-                   href="https://github.com/hte-1313/reverse-bayesian-imprinting-analysis"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Explore the project on GitHub <span aria-hidden="true">↗</span>
-                </a>
+                <div class="feature-links">
+
+                    <a class="feature-link"
+                       href="https://github.com/hte-1313/reverse-bayesian-imprinting-analysis"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Explore the project on GitHub <span aria-hidden="true">↗</span>
+                    </a>
+
+                    <a class="feature-link"
+                       href="https://hte-1313.github.io/reverse-bayesian-imprinting-analysis/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Read the documentation <span aria-hidden="true">↗</span>
+                    </a>
+
+                </div>
 
             </div>
         </section>
@@ -1097,10 +1155,15 @@
         <section class="section" id="interactive" aria-labelledby="interactive-title">
 
             <div class="section-heading">
+
                 <h2 id="interactive-title">Interactive</h2>
+
                 <p class="section-intro">
-                    Explore the practical application of a few of my Projects.
+                    Explore an interactive demonstration of Bayesian
+                    inference and the practical application of
+                    probabilistic modelling.
                 </p>
+
             </div>
 
             <div class="interactive-panel">
@@ -1114,11 +1177,11 @@
                     <h3>Explore Bayesian Reconstruction</h3>
 
                     <p>
-                        Experiment with candidate hypotheses, prior
-                        probabilities and observed evidence. Examine
-                        how Bayesian updating changes the posterior
-                        distribution and the uncertainty associated
-                        with competing explanations.
+                        Experiment with competing hypotheses, adjust
+                        prior probabilities and introduce observations.
+                        Examine how Bayesian updating changes the
+                        posterior distribution and the uncertainty
+                        associated with alternative explanations.
                     </p>
 
                 </div>
@@ -1141,49 +1204,65 @@
         <section class="section" aria-labelledby="research-title">
 
             <div class="section-heading">
+
                 <h2 id="research-title">Research Interests</h2>
+
                 <p class="section-intro">
                     The themes that connect my work across statistical
                     research, economics and computational methods.
                 </p>
+
             </div>
 
             <div class="research-grid">
 
                 <div class="research-item">
+
                     <h3>Bayesian Inference</h3>
+
                     <p>
                         Bayesian inverse problems, probabilistic
                         reconstruction, uncertainty quantification
                         and model evaluation.
                     </p>
+
                 </div>
 
                 <div class="research-item">
+
                     <h3>Quantitative Finance</h3>
+
                     <p>
                         Asset pricing, factor modelling, financial
                         forecasting and empirical market analysis.
                     </p>
+
                 </div>
 
                 <div class="research-item">
+
                     <h3>Economics & Decision Theory</h3>
+
                     <p>
                         Strategic interactions, decision modelling,
                         economic systems and applied game theory.
                     </p>
+
                 </div>
 
                 <div class="research-item">
+
                     <h3>Statistical & Machine Learning</h3>
+
                     <p>
                         Time-series analysis, statistical learning,
                         econometrics and computational methods.
                     </p>
+
                 </div>
 
             </div>
+
         </section>
 
 
@@ -1192,83 +1271,101 @@
         <section class="section" aria-labelledby="projects-title">
 
             <div class="section-heading">
+
                 <h2 id="projects-title">Selected Projects</h2>
+
                 <p class="section-intro">
                     A selection of work spanning quantitative research,
                     statistical modelling and data-intensive systems.
                 </p>
+
             </div>
 
             <ul class="project-list">
 
                 <li>
+
                     <a href="https://github.com/hte-1313/sentinel"
                        target="_blank"
                        rel="noopener noreferrer">
                         Sentinel — Distributed Predictive Infrastructure Analytics
                     </a>
+
                     <span>
                         An evolving distributed-systems project exploring
                         telemetry ingestion, stream processing and
                         uncertainty-aware infrastructure analytics.
                         Kafka · Apache Flink · Python · Java
                     </span>
+
                 </li>
 
                 <li>
+
                     <a href="https://github.com/hte-1313/st498_CAPSTONE"
                        target="_blank"
                        rel="noopener noreferrer">
                         Multimodal ETF Factor Modelling
                     </a>
+
                     <span>
                         An investigation into whether visual representations
                         of financial market data can provide additional
                         information for quantitative factor research.
                         Computer Vision · CLIP · PCA · Asset Pricing
                     </span>
+
                 </li>
 
                 <li>
+
                     <a href="https://github.com/hte-1313/fii-dii-market-ml"
                        target="_blank"
                        rel="noopener noreferrer">
                         Bayesian Market Risk Modelling
                     </a>
+
                     <span>
                         A regime-aware approach to downside risk modelling
                         using market-flow interactions and hierarchical
                         Bayesian methods.
                         HMMs · PyMC · Bayesian Regression
                     </span>
+
                 </li>
 
                 <li>
+
                     <a href="https://github.com/hte-1313/multiasset-decision-discipline-pipeline"
                        target="_blank"
                        rel="noopener noreferrer">
                         Multi-Asset Decision Pipeline
                     </a>
+
                     <span>
                         A distributed machine-learning pipeline for
                         multi-asset analysis, feature engineering and
                         walk-forward evaluation.
                         Apache Spark · Financial Machine Learning
                     </span>
+
                 </li>
 
                 <li>
+
                     <a href="https://github.com/hte-1313/karnataka-spice-price-forecasting"
                        target="_blank"
                        rel="noopener noreferrer">
                         Commodity Price Forecasting
                     </a>
+
                     <span>
                         District-level forecasting of Karnataka
                         agricultural commodity prices, with an emphasis
                         on predictive uncertainty and decision support.
                         Econometrics · Time Series · Conformal Prediction
                     </span>
+
                 </li>
 
             </ul>
@@ -1289,17 +1386,18 @@
             </div>
 
             <p class="contact-copy">
-                I'm always interested in thoughtful conversations
-                around data science, quantitative research and
-                applied statistical modelling. For professional
-                enquiries or project discussions, feel free to get
-                in touch.
+                I'm interested in thoughtful conversations around
+                data science, quantitative research and applied
+                statistical modelling. For professional enquiries
+                or project discussions, feel free to get in touch.
             </p>
 
             <ul class="social-links">
 
                 <li>
+
                     <a href="mailto:sujay.rao.work@gmail.com">
+
                         <svg viewBox="0 0 24 24"
                              fill="none"
                              stroke="currentColor"
@@ -1310,8 +1408,11 @@
                             <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
                             <path d="m3 6 9 7 9-7"/>
                         </svg>
+
                         Email
+
                     </a>
+
                 </li>
 
             </ul>
@@ -1322,17 +1423,23 @@
 </main>
 
 <footer>
+
     <div class="wrapper">
+
         <div class="footer-content">
 
             <a href="mailto:sujay.rao.work@gmail.com">
                 sujay.rao.work@gmail.com
             </a>
 
-            <span>Designed and maintained by Sujay Rao · GitHub Pages</span>
+            <span>
+                Designed and maintained by Sujay Rao · GitHub Pages
+            </span>
 
         </div>
+
     </div>
+
 </footer>
 
 </body>
