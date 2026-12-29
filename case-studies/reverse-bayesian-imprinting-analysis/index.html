@@ -1,0 +1,1391 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="Reverse Bayesian Imprinting Analysis (RBIA): an accessible exploration of Bayesian reasoning, inverse problems, historical reconstruction and uncertainty.">
+    <meta name="theme-color" content="#111418">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Reverse Bayesian Imprinting Analysis (RBIA) | Sujay Rao">
+    <meta property="og:description" content="Exploring how present-day evidence can help us reason about possible underlying conditions through Bayesian inference.">
+    <meta property="og:url" content="https://hte-1313.github.io/case-studies/reverse-bayesian-imprinting-analysis/">
+
+    <title>Reverse Bayesian Imprinting Analysis (RBIA) | Sujay Rao</title>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            options: {
+                skipHtmlTags: [
+                    'script', 'noscript', 'style',
+                    'textarea', 'pre', 'code'
+                ]
+            }
+        };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            color-scheme: dark;
+
+            --background: #111418;
+            --surface: #171c22;
+            --surface-soft: #1c232c;
+            --border: #2a313a;
+
+            --text: #d9dee5;
+            --text-bright: #f0f2f5;
+            --muted: #9ba5b1;
+
+            --accent: #a9c5e4;
+            --accent-strong: #c5d9ef;
+
+            --content-width: 880px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 30px;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+
+            background: var(--background);
+            color: var(--text);
+
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Helvetica,
+                Arial,
+                sans-serif;
+
+            font-size: 15.5px;
+            line-height: 1.8;
+            letter-spacing: 0.005em;
+
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #ffffff;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 5px;
+            border-radius: 3px;
+        }
+
+        p {
+            margin: 0 0 17px;
+        }
+
+        .wrapper {
+            width: min(100% - 56px, var(--content-width));
+            margin-inline: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            border-top: 3px solid #7896b8;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            min-height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .site-title {
+            color: var(--text-bright);
+            font-size: 20px;
+            font-weight: 500;
+            letter-spacing: -0.6px;
+        }
+
+        .back-link {
+            color: #b8c7d8;
+            font-size: 13px;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            flex: 1;
+            padding: 68px 0 85px;
+        }
+
+        .eyebrow {
+            margin-bottom: 15px;
+
+            color: #9aafc6;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2.1px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 820px;
+            margin: 0 0 20px;
+
+            color: var(--text-bright);
+            font-size: clamp(35px, 6vw, 49px);
+            font-weight: 450;
+            line-height: 1.16;
+            letter-spacing: -1.8px;
+        }
+
+        .subtitle {
+            max-width: 760px;
+            margin-bottom: 25px;
+
+            color: var(--accent);
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .introduction {
+            max-width: 760px;
+            color: #c1c8d1;
+            font-size: 15.5px;
+            line-height: 1.9;
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 27px;
+        }
+
+        .meta span {
+            padding: 5px 12px;
+
+            border: 1px solid #39434f;
+            border-radius: 20px;
+
+            color: #b7c5d5;
+            font-size: 12px;
+        }
+
+        /* CONTENT SECTIONS */
+
+        .section {
+            padding: 43px 0;
+            border-top: 1px solid var(--border);
+            margin-top: 43px;
+        }
+
+        h2 {
+            margin: 0 0 19px;
+
+            color: var(--text-bright);
+            font-size: 23px;
+            font-weight: 450;
+            letter-spacing: -0.6px;
+            line-height: 1.4;
+        }
+
+        h3 {
+            margin: 29px 0 12px;
+
+            color: #e2e7ed;
+            font-size: 17px;
+            font-weight: 550;
+        }
+
+        .section p {
+            max-width: 790px;
+            color: #c1c8d1;
+        }
+
+        .section-intro {
+            color: var(--muted) !important;
+            font-size: 14px;
+        }
+
+        /* EXPLANATORY PANELS */
+
+        .panel {
+            margin: 25px 0;
+            padding: 23px 25px;
+
+            border: 1px solid #343e49;
+            border-radius: 5px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #1b222b 0%,
+                    #171c22 80%
+                );
+        }
+
+        .panel-title {
+            margin-bottom: 9px;
+
+            color: #dce7f3;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        .example-label {
+            margin-bottom: 10px;
+
+            color: #a9c2dd;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        .equation {
+            max-width: 100%;
+            overflow-x: auto;
+
+            margin: 22px 0;
+            padding: 20px 12px;
+
+            border: 1px solid #303a45;
+            border-radius: 4px;
+
+            background: #12171d;
+            color: #e4ebf3;
+
+            text-align: center;
+            scrollbar-width: thin;
+        }
+
+        .equation mjx-container {
+            max-width: 100%;
+            color: #e4ebf3 !important;
+        }
+
+        .equation mjx-container[display="true"] {
+            margin: 0.25em 0 !important;
+        }
+
+        .equation-caption {
+            margin-top: -11px;
+            color: var(--muted) !important;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .note {
+            color: var(--muted) !important;
+            font-size: 13px;
+        }
+
+        /* PROCESS STEPS */
+
+        .process {
+            display: grid;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .process-step {
+            display: grid;
+            grid-template-columns: 36px 1fr;
+            gap: 15px;
+            align-items: start;
+
+            padding: 17px 19px;
+
+            border: 1px solid #303943;
+            border-radius: 4px;
+
+            background: #171d24;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid #526b85;
+            border-radius: 50%;
+
+            color: #c5d9ef;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .step-content strong {
+            display: block;
+            margin-bottom: 3px;
+
+            color: #e0e7ef;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .step-content p {
+            margin: 0;
+            color: #aeb9c6;
+            font-size: 13.5px;
+            line-height: 1.7;
+        }
+
+        /* REFERENCES AND LINKS */
+
+        .resource-list {
+            margin: 18px 0 0;
+            padding-left: 21px;
+        }
+
+        .resource-list li {
+            margin-bottom: 13px;
+            padding-left: 3px;
+            color: #c1c8d1;
+        }
+
+        .resource-list a {
+            color: #b8d1ec;
+        }
+
+        .resource-list a:hover {
+            color: #ffffff;
+        }
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 11px;
+            margin-top: 24px;
+        }
+
+        .project-link {
+            min-height: 42px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            padding: 9px 15px;
+
+            border: 1px solid #39434f;
+            border-radius: 4px;
+
+            background: #191e25;
+            color: #d7e0ea;
+
+            font-size: 13px;
+            font-weight: 500;
+
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .project-link:hover {
+            transform: translateY(-2px);
+            border-color: #7896b8;
+            background: #222a34;
+            color: #ffffff;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 23px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+
+            color: #89939e;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
+            .wrapper {
+                width: min(100% - 40px, var(--content-width));
+            }
+
+            main {
+                padding: 45px 0 55px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .subtitle {
+                font-size: 15px;
+            }
+
+            .section {
+                padding: 33px 0;
+                margin-top: 33px;
+            }
+
+            .panel {
+                padding: 19px;
+            }
+
+            .process-step {
+                grid-template-columns: 30px 1fr;
+                gap: 11px;
+                padding: 15px;
+            }
+
+            .equation {
+                padding: 17px 8px;
+                font-size: 13px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .wrapper {
+                width: min(100% - 32px, var(--content-width));
+            }
+
+            .site-title {
+                font-size: 18px;
+            }
+
+            .back-link {
+                font-size: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="wrapper header-inner" aria-label="Page navigation">
+        <a class="site-title" href="/">Sujay Rao</a>
+        <a class="back-link" href="/#case-studies">
+            ← Back to case studies
+        </a>
+    </nav>
+</header>
+
+<main>
+    <article class="wrapper">
+
+        <!-- INTRODUCTION -->
+
+        <div class="eyebrow">Project Case Study · Bayesian Inference</div>
+
+        <h1>
+            Reverse Bayesian Imprinting Analysis (RBIA)
+        </h1>
+
+        <p class="subtitle">
+            Exploring how present-day evidence can help us reason
+            about the conditions that may have existed before it.
+        </p>
+
+        <div class="introduction">
+            <p>
+                Imagine finding the remains of an old building. You can
+                examine its walls, foundations and surviving objects, but
+                you cannot watch the building being constructed. You are
+                trying to work backwards from what remains to understand
+                what might have happened before.
+            </p>
+
+            <p>
+                This is the kind of reasoning that motivates Reverse
+                Bayesian Imprinting Analysis. The project explores how
+                Bayesian inference can help compare possible underlying
+                explanations against the evidence available today. Rather
+                than treating a reconstruction as a definite answer, it
+                represents the competing possibilities and the uncertainty
+                surrounding them.
+            </p>
+
+            <p>
+                RBIA is an experimental open-source Python project. Its
+                purpose is to provide a computational framework for
+                investigating this relationship between evidence,
+                explanation and uncertainty.
+            </p>
+        </div>
+
+        <div class="meta">
+            <span>Bayesian inference</span>
+            <span>Inverse problems</span>
+            <span>Probabilistic reconstruction</span>
+            <span>Uncertainty analysis</span>
+        </div>
+
+
+        <!-- 1. THE PROBLEM -->
+
+        <section class="section" id="problem">
+
+            <h2>1. The Problem: Reasoning Backwards from Evidence</h2>
+
+            <p>
+                Much of ordinary scientific reasoning follows a forward
+                direction. We begin with an explanation of how something
+                works and ask what we should expect to observe if that
+                explanation is correct. A physical theory, for example,
+                might predict how an object should move under particular
+                conditions. We can then compare the prediction with what
+                actually happens.
+            </p>
+
+            <p>
+                But many interesting questions begin at the other end.
+                We already have observations, measurements or surviving
+                traces, and the conditions that produced them are not
+                directly available. We want to work backwards from the
+                evidence to investigate what might have happened.
+            </p>
+
+            <div class="panel">
+                <div class="example-label">An everyday illustration</div>
+
+                <div class="panel-title">
+                    Why is the pavement wet?
+                </div>
+
+                <p>
+                    Imagine walking outside and finding a wet pavement.
+                    You did not see what happened, so several explanations
+                    are possible. Perhaps it rained, perhaps a sprinkler
+                    was running, or perhaps someone washed the area.
+                </p>
+
+                <p>
+                    The wet pavement is the evidence. Rain, a sprinkler
+                    and washing are possible explanations. The challenge
+                    is not simply to name one of them, but to consider
+                    how well each explanation accounts for what you see.
+                </p>
+
+                <p>
+                    You might notice that nearby plants are wet, that
+                    the sky is clear, or that only one section of the
+                    pavement is damp. Each additional observation can
+                    change how plausible the explanations appear.
+                </p>
+            </div>
+
+            <p>
+                This simple example captures a much broader class of
+                problems. In science, economics, engineering and historical
+                research, the causes or conditions of interest may be
+                hidden while their consequences remain observable.
+                The task is to assess which possible explanations are
+                most consistent with the available evidence.
+            </p>
+
+            <p>
+                The difficulty is that the same observation can sometimes
+                be produced by very different underlying conditions.
+                Evidence may narrow the possibilities without identifying
+                one unique answer. A useful method must therefore do more
+                than select a preferred explanation: it must also show
+                how much uncertainty remains.
+            </p>
+
+        </section>
+
+
+        <!-- 2. MOTIVATION -->
+
+        <section class="section" id="motivation">
+
+            <h2>2. Motivation: Turning Observations into Explanations</h2>
+
+            <p>
+                I was interested in the gap between what we can observe
+                and what we would like to understand. An observation is
+                not the same thing as an explanation. A footprint tells
+                us that something made contact with a surface, but it
+                does not, by itself, tell us exactly who or what made it.
+            </p>
+
+            <p>
+                This distinction matters because it is easy to become
+                more confident in an explanation than the evidence
+                justifies. Once a particular story seems convincing,
+                we may begin interpreting every new observation in its
+                favour. A more disciplined approach is to keep several
+                explanations in consideration and ask what the evidence
+                actually contributes to each one.
+            </p>
+
+            <p>
+                Bayesian inference offers a way to formalise this process.
+                It allows us to begin with a set of possibilities, examine
+                how well each one predicts the evidence, and update their
+                relative probabilities. The result is not certainty.
+                It is a more structured account of what the evidence
+                makes more or less plausible.
+            </p>
+
+            <p>
+                The motivation for RBIA is to explore this reasoning as
+                a computational framework. I wanted to make the
+                relationship between assumptions, observations and
+                conclusions explicit, so that the reasoning can be
+                examined rather than hidden behind a final answer.
+            </p>
+
+        </section>
+
+
+        <!-- 3. METHODOLOGY -->
+
+        <section class="section" id="methodology">
+
+            <h2>3. Methodology: How Bayesian Reasoning Works</h2>
+
+            <p>
+                The central idea is easier to understand than its
+                mathematical notation might suggest. Suppose we have
+                several possible explanations for an observation.
+                Before examining the evidence, we may consider some
+                explanations more plausible than others. These initial
+                assessments are called <strong>prior probabilities</strong>.
+            </p>
+
+            <p>
+                We then ask a different question: if a particular
+                explanation were true, how likely would we be to see
+                the evidence we actually observed? This is the
+                <strong>likelihood</strong>. It connects a proposed
+                explanation to the observations it might produce.
+            </p>
+
+            <p>
+                Bayesian inference combines these two pieces of
+                information. Explanations that were initially plausible
+                and that account well for the evidence tend to receive
+                greater support after the update. Explanations that
+                account poorly for the evidence tend to receive less.
+            </p>
+
+            <div class="panel">
+                <div class="example-label">The central Bayesian idea</div>
+
+                <div class="equation">
+                    \[
+                    P(H_i \mid X)
+                    =
+                    \frac{
+                        P(X \mid H_i)P(H_i)
+                    }{
+                        P(X)
+                    }
+                    \]
+                </div>
+
+                <p>
+                    In this expression, \(H_i\) represents one possible
+                    explanation and \(X\) represents the observed evidence.
+                    The expression \(P(H_i)\) is its prior probability,
+                    while \(P(X \mid H_i)\) describes how likely the
+                    evidence would be if that explanation were true.
+                </p>
+
+                <p>
+                    The result, \(P(H_i \mid X)\), is the posterior
+                    probability: the updated probability of the
+                    explanation after taking the evidence into account.
+                    The denominator, \(P(X)\), provides the normalisation
+                    needed to make the probabilities across the
+                    alternatives add up to one.
+                </p>
+            </div>
+
+            <h3>Why compare explanations rather than simply choose one?</h3>
+
+            <p>
+                Return to the wet pavement. Suppose rain and a sprinkler
+                are both plausible explanations. Finding wet plants
+                nearby might support the possibility of rain, while
+                finding a dry road and a wet patch confined to a garden
+                might make the sprinkler explanation more plausible.
+            </p>
+
+            <p>
+                Neither observation automatically proves what happened.
+                Each changes the balance of evidence. Bayesian updating
+                gives us a formal way to represent that changing balance.
+            </p>
+
+            <p>
+                RBIA applies this general principle to a defined
+                collection of candidate hypotheses. Each hypothesis
+                represents a possible underlying condition. The
+                framework evaluates the observed evidence against
+                the expectations associated with those alternatives.
+            </p>
+
+            <h3>The forward model: What would each explanation predict?</h3>
+
+            <p>
+                Before we can reason backwards, we need some account
+                of how a proposed explanation could produce observable
+                evidence. This is the role of a forward model. It
+                describes the assumed relationship between an
+                underlying condition and what might be observed.
+            </p>
+
+            <div class="equation">
+                \[
+                X = f(H_i;\theta) + \varepsilon
+                \]
+            </div>
+
+            <p class="equation-caption">
+                A simplified representation of how an underlying
+                hypothesis can give rise to an observation.
+            </p>
+
+            <p>
+                Here, \(H_i\) is a candidate hypothesis, \(f\) is the
+                forward model, and \(\theta\) represents any relevant
+                model parameters. The term \(\varepsilon\) represents
+                observational noise or other variation not captured
+                by the model.
+            </p>
+
+            <p>
+                In plain language, the model asks: if this explanation
+                were correct, what sort of evidence should we expect?
+                That expectation can then be compared with what was
+                actually observed.
+            </p>
+
+            <h3>The likelihood: How well does the evidence fit?</h3>
+
+            <p>
+                The likelihood measures how compatible an observation
+                is with a particular hypothesis under the assumed
+                model. A hypothesis that makes the observed evidence
+                relatively unsurprising receives stronger likelihood
+                support than one that makes the same evidence difficult
+                to explain.
+            </p>
+
+            <div class="equation">
+                \[
+                \mathcal{L}(H_i;X) = P(X \mid H_i)
+                \]
+            </div>
+
+            <p>
+                The likelihood is not the probability that a hypothesis
+                is true. It answers a different question: how probable
+                would this evidence be if we assumed the hypothesis
+                were true? Keeping that distinction clear is essential
+                to interpreting Bayesian results correctly.
+            </p>
+
+            <h3>The posterior: What should we believe after seeing the evidence?</h3>
+
+            <p>
+                The posterior combines the likelihood with the prior.
+                It represents the updated probability assigned to each
+                candidate explanation after the evidence has been
+                considered.
+            </p>
+
+            <p>
+                For a finite set of mutually exclusive and exhaustive
+                hypotheses, the normalising probability can be written as:
+            </p>
+
+            <div class="equation">
+                \[
+                P(X) =
+                \sum_{j=1}^{K}
+                P(X \mid H_j)P(H_j)
+                \]
+            </div>
+
+            <p>
+                This ensures that the posterior probabilities across
+                the \(K\) hypotheses sum to one. The result is a
+                distribution of support across the explanations
+                considered by the model.
+            </p>
+
+            <p>
+                This is an important feature of the approach. Rather
+                than forcing every problem into a single definitive
+                answer, the framework can represent several explanations
+                as plausible at the same time, with different degrees
+                of support.
+            </p>
+
+            <h3>Uncertainty: How much remains unresolved?</h3>
+
+            <p>
+                Even after updating our beliefs, we may still have
+                substantial uncertainty. Perhaps one explanation is
+                more plausible than the others, but several alternatives
+                remain possible. In another situation, the evidence
+                may strongly favour one candidate.
+            </p>
+
+            <p>
+                RBIA explores this remaining uncertainty using
+                Shannon entropy. Entropy provides a summary of how
+                probability is distributed across the candidate
+                explanations.
+            </p>
+
+            <div class="equation">
+                \[
+                \mathcal{H}_{\mathrm{post}}
+                =
+                -\sum_{i=1}^{K}
+                P(H_i \mid X)
+                \log P(H_i \mid X)
+                \]
+            </div>
+
+            <p>
+                If posterior probability is spread fairly evenly
+                across many hypotheses, entropy is relatively high.
+                If most of the probability is concentrated around
+                a small number of hypotheses, entropy is lower.
+            </p>
+
+            <p>
+                Entropy therefore helps describe how much ambiguity
+                remains within the model's set of possibilities.
+                It does not tell us whether the most probable
+                explanation is historically correct. It tells us
+                about the concentration of the probabilities that
+                the model has assigned.
+            </p>
+
+            <div class="panel">
+                <div class="example-label">The key distinction</div>
+
+                <p>
+                    A model can become more confident without becoming
+                    correct. If the true explanation was never included
+                    among the candidate hypotheses, the model cannot
+                    select it. A concentrated posterior may therefore
+                    reflect strong preference among the available
+                    alternatives rather than certainty about reality.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- 4. ARCHITECTURE -->
+
+        <section class="section" id="architecture">
+
+            <h2>4. Architecture: From Evidence to an Updated Assessment</h2>
+
+            <p>
+                The RBIA framework organises the reasoning process into
+                connected stages. Each stage has a distinct purpose,
+                but the stages work together to turn an observation
+                into a structured probabilistic assessment.
+            </p>
+
+            <div class="process">
+
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <strong>Define the candidate explanations</strong>
+                        <p>
+                            Specify the possible underlying conditions
+                            that the analysis will compare. These form
+                            the hypothesis space: the collection of
+                            explanations the model is able to consider.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <strong>Describe how each explanation could produce evidence</strong>
+                        <p>
+                            Define the forward model and the assumptions
+                            connecting each candidate hypothesis to
+                            possible observations.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <strong>Introduce the observed evidence</strong>
+                        <p>
+                            Supply the observations that the candidate
+                            explanations will be assessed against.
+                            The evidence is interpreted through the
+                            observation model.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <strong>Evaluate the competing explanations</strong>
+                        <p>
+                            Calculate how compatible the evidence is
+                            with each candidate hypothesis through
+                            its likelihood.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <strong>Update the probabilities</strong>
+                        <p>
+                            Combine the likelihoods with the prior
+                            probabilities to obtain a posterior
+                            distribution over the candidate hypotheses.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <strong>Examine the uncertainty that remains</strong>
+                        <p>
+                            Use the posterior distribution and
+                            uncertainty summaries such as entropy
+                            to understand how strongly the evidence
+                            distinguishes between the alternatives.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <p>
+                The important point is that the final assessment is
+                connected to every stage that came before it. The
+                result depends on which explanations were considered,
+                how they were expected to produce evidence, and what
+                prior assumptions were supplied.
+            </p>
+
+            <p>
+                Making those choices explicit is valuable in itself.
+                It gives someone examining the result a way to ask
+                not only what the model concluded, but also why
+                that conclusion followed from the assumptions
+                and observations.
+            </p>
+
+            <p class="note">
+                This describes the conceptual workflow of the
+                experimental framework. The exact implementation
+                details should be read alongside the source code
+                and project documentation.
+            </p>
+
+        </section>
+
+
+        <!-- 5. RESULTS -->
+
+        <section class="section" id="results">
+
+            <h2>5. Results and Interpretation</h2>
+
+            <p>
+                The central outcome of RBIA is an experimental
+                computational framework for examining how evidence
+                changes the relative plausibility of a defined set
+                of explanations. It brings the forward relationship
+                between hypotheses and observations together with
+                Bayesian updating and uncertainty analysis.
+            </p>
+
+            <p>
+                One useful consequence is that the reasoning becomes
+                visible. Rather than presenting an explanation as
+                though it simply emerged from the data, the framework
+                makes the role of prior assumptions and the
+                observation model part of the analysis.
+            </p>
+
+            <p>
+                It also provides a way to distinguish between two
+                questions that are often treated as though they
+                were the same. The first is which candidate explanation
+                has the greatest posterior probability. The second
+                is how much uncertainty remains across all the
+                explanations being considered.
+            </p>
+
+            <p>
+                These questions can lead to different interpretations.
+                One hypothesis may be the most probable candidate,
+                while the posterior still assigns substantial
+                probability to alternatives. Reporting only the
+                leading hypothesis would conceal that uncertainty.
+            </p>
+
+            <div class="panel">
+                <div class="example-label">What the framework makes possible</div>
+
+                <p>
+                    <strong>Compare:</strong> Examine how well different
+                    candidate explanations account for the same evidence.
+                </p>
+
+                <p>
+                    <strong>Update:</strong> See how prior probabilities
+                    change when observations are taken into account.
+                </p>
+
+                <p>
+                    <strong>Interpret:</strong> Examine the distribution
+                    of posterior probabilities rather than relying
+                    only on a single preferred explanation.
+                </p>
+
+                <p>
+                    <strong>Question:</strong> Investigate how the
+                    conclusions depend on the hypotheses and
+                    assumptions supplied to the model.
+                </p>
+            </div>
+
+            <p>
+                The project should be understood as a methodological
+                and software exploration, not as a demonstration that
+                historical truth can be automatically recovered from
+                present-day evidence. Its contribution is the
+                structured framework for comparing explanations
+                and representing uncertainty.
+            </p>
+
+            <p class="note">
+                No numerical performance or empirical reconstruction
+                claims are made here. Such claims should be included
+                only when supported by documented experiments,
+                validation procedures and reproducible results.
+            </p>
+
+        </section>
+
+
+        <!-- 6. LIMITATIONS -->
+
+        <section class="section" id="limitations">
+
+            <h2>6. Limitations: What the Framework Cannot Tell Us</h2>
+
+            <p>
+                Any method that reasons backwards from observations
+                faces a fundamental difficulty: different underlying
+                conditions can produce similar evidence. This means
+                that some problems may not have a unique solution,
+                even when the observations are accurate.
+            </p>
+
+            <h3>The answer depends on the possibilities considered</h3>
+
+            <p>
+                RBIA evaluates a defined collection of candidate
+                hypotheses. If a relevant explanation is missing
+                from that collection, the framework cannot select
+                it. It can only compare the alternatives that have
+                been made available to it.
+            </p>
+
+            <h3>The model is an assumption, not reality itself</h3>
+
+            <p>
+                The forward model describes how we believe an
+                underlying condition could produce an observation.
+                If that description is incomplete or incorrect,
+                the resulting likelihoods may not represent the
+                real process adequately. A mathematically consistent
+                update cannot compensate for a fundamentally
+                unsuitable model.
+            </p>
+
+            <h3>Prior probabilities influence the result</h3>
+
+            <p>
+                Bayesian inference combines prior assumptions with
+                evidence. When observations are limited or ambiguous,
+                the prior can have a substantial influence on the
+                posterior. This is not a flaw unique to Bayesian
+                methods, but it does mean that prior choices should
+                be justified and examined.
+            </p>
+
+            <h3>More concentrated does not necessarily mean more correct</h3>
+
+            <p>
+                A posterior distribution can become highly concentrated
+                around one candidate hypothesis. However, this only
+                indicates that the model favours that hypothesis
+                relative to the alternatives it contains. It does
+                not establish that the hypothesis is true.
+            </p>
+
+            <h3>Evidence may be incomplete or ambiguous</h3>
+
+            <p>
+                Real observations can be noisy, missing, distorted
+                or difficult to interpret. The framework's conclusions
+                are conditional on how these observations are
+                represented and on the assumptions used to connect
+                them to candidate explanations.
+            </p>
+
+            <p>
+                These limitations are not reasons to abandon
+                probabilistic reconstruction. They are reasons
+                to treat its conclusions carefully. A credible
+                analysis should make its assumptions visible,
+                examine sensitivity to alternative choices and
+                communicate uncertainty alongside its preferred
+                explanations.
+            </p>
+
+        </section>
+
+
+        <!-- 7. RESOURCES -->
+
+        <section class="section" id="resources">
+
+            <h2>7. Resources and References</h2>
+
+            <p>
+                RBIA draws on ideas from Bayesian statistics,
+                inverse problem theory and information theory.
+                The following references provide useful foundations
+                for understanding these areas.
+            </p>
+
+            <h3>Project resources</h3>
+
+            <ul class="resource-list">
+
+                <li>
+                    <a href="https://github.com/hte-1313/reverse-bayesian-imprinting-analysis"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        RBIA — Source code on GitHub
+                    </a>
+                    <br>
+                    The experimental Python implementation and
+                    project development.
+                </li>
+
+                <li>
+                    <a href="/rbia-demo/">
+                        Interactive RBIA demonstration
+                    </a>
+                    <br>
+                    Explore the relationship between candidate
+                    hypotheses, prior probabilities, evidence
+                    and posterior probabilities.
+                </li>
+
+            </ul>
+
+            <h3>Methodological references</h3>
+
+            <ul class="resource-list">
+
+                <li>
+                    Tarantola, A. (2005).
+                    <em>Inverse Problem Theory and Methods for
+                    Model Parameter Estimation.</em>
+                    <a href="https://epubs.siam.org/doi/book/10.1137/1.9780898717921"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Society for Industrial and Applied Mathematics.
+                    </a>
+                    <br>
+                    A detailed treatment of inverse problems and
+                    the relationship between observations and
+                    underlying model parameters.
+                </li>
+
+                <li>
+                    Gelman, A. et al. (2013).
+                    <em>Bayesian Data Analysis</em>, Third Edition.
+                    <a href="https://www.routledge.com/Bayesian-Data-Analysis-Third-Edition/Gelman-Carlin-Stern-Dunson-Vehtari-Rubin/p/book/9781439840955"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        CRC Press.
+                    </a>
+                    <br>
+                    A comprehensive reference for Bayesian
+                    modelling, inference and statistical reasoning.
+                </li>
+
+                <li>
+                    Shannon, C. E. (1948).
+                    <em>A Mathematical Theory of Communication.</em>
+                    <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Bell System Technical Journal, 27, 379–423.
+                    </a>
+                    <br>
+                    The foundational work introducing information
+                    entropy as a way to quantify uncertainty
+                    in information.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- CLOSING -->
+
+        <section class="section" id="conclusion">
+
+            <h2>Closing Perspective</h2>
+
+            <p>
+                The most interesting part of reasoning from evidence
+                is not always finding the explanation that appears
+                most convincing. It is understanding why that
+                explanation appears convincing, what assumptions
+                support it, and what remains uncertain.
+            </p>
+
+            <p>
+                Reverse Bayesian Imprinting Analysis is an exploration
+                of that process. By bringing candidate explanations,
+                forward models, Bayesian updating and uncertainty
+                analysis into one framework, it aims to make the
+                movement from observation to explanation more
+                explicit and open to examination.
+            </p>
+
+            <p>
+                The broader idea is simple: evidence can change
+                what we consider plausible, but it does not
+                automatically remove uncertainty. A good
+                reconstruction should communicate both what
+                the evidence supports and what it cannot establish.
+            </p>
+
+            <div class="project-links">
+
+                <a class="project-link"
+                   href="https://github.com/hte-1313/reverse-bayesian-imprinting-analysis"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View source code <span aria-hidden="true">↗</span>
+                </a>
+
+                <a class="project-link" href="/rbia-demo/">
+                    Explore the interactive demo <span aria-hidden="true">→</span>
+                </a>
+
+                <a class="project-link" href="/#case-studies">
+                    Back to case studies <span aria-hidden="true">↑</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </article>
+</main>
+
+<footer>
+    <div class="wrapper footer-content">
+        <a href="mailto:sujay.rao.work@gmail.com">
+            sujay.rao.work@gmail.com
+        </a>
+
+        <span>
+            Sujay Rao · Research and Projects
+        </span>
+    </div>
+</footer>
+
+</body>
+</html>
